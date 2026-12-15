@@ -330,7 +330,7 @@ td.good,td.bad{font-weight:700}
    <label class="pri" style="display:grid;place-items:center;min-height:44px;border-radius:999px;color:#fff;cursor:pointer;margin:0">Yedekten yükle<input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden></label>
   </div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 13 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 14 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler sizin ya da Claude'un tahminidir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1043,7 +1043,7 @@ let tt;function toast(m,undo){$("#tmsg").textContent=m;const b=$("#tbtn");b.hidd
 function render(){renderHead();renderList();renderDay();renderWeek();renderSet();renderRecent();renderPanel();renderHafta()}
 function renderHead(){const s=setv(),t=dayTotal(date),isT=date===today();
  const dl=pd(date).toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
- $("#dlabel").textContent=isT?"Bugün, "+dl:dl;$("#today").hidden=isT;$("#next").disabled=isT;
+ $("#dlabel").textContent="🗓️ "+(isT?"Bugün, "+dl:dl);$("#today").hidden=isT;$("#next").disabled=isT;
  $("#total").textContent=fmt(t);const G=maxFor(date),M=maint(date);const r=G-t;
  $("#goalline").innerHTML=`<b>${r>=0?fmt(r)+" kcal kaldı":fmt(-r)+" kcal aşıldı"}</b>Günlük Max Kalori Miktarı ${fmt(G)} kcal${M?" (koruma: bazal metabolizma)":""} · %${fmt(t/G*100)}`;
  $("#ring").style.setProperty("--p",Math.min(100,t/G*100));$("#ring").classList.toggle("over",r<0);
