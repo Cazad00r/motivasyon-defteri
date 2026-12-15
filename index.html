@@ -66,6 +66,7 @@ label input,label select{margin-top:6px;color:var(--ink);font-weight:500}
 .bklink{margin-top:10px;padding:12px;border-radius:14px;background:rgba(196,242,92,.16);display:grid;gap:8px}.bklink .bkh{font-size:12.5px;opacity:.75}.bklink .bka,.bklink .bks{display:block;text-align:center;padding:12px;border-radius:999px;background:#0f3d2e;color:#fff;font-weight:700;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer;word-break:break-all}.bklink .bks{background:#c4f25c;color:#0f3d2e}
 .wkbk{margin:12px 0;padding:14px;border-radius:18px;background:#c4f25c;color:#0f3d2e;display:grid;gap:10px;box-shadow:0 6px 20px rgba(15,61,46,.15)}.wkbk span{display:block;font-size:13px;margin-top:2px;opacity:.85}.wkbkb{display:flex;gap:10px;align-items:center}.wkbkb button#wkbkgo{flex:1;min-height:44px;border:0;border-radius:999px;background:#0f3d2e;color:#fff;font:inherit;font-weight:700}.wkbkb .link{background:none;border:0;color:#0f3d2e;font:inherit;text-decoration:underline}
 .wkbk[hidden],.bklink[hidden]{display:none}
+.msb{margin:12px 0;padding:16px;border-radius:20px;background:linear-gradient(135deg,#c4f25c,#8ee0a8);color:#0f3d2e;box-shadow:0 8px 24px rgba(15,61,46,.18);animation:msin .5s cubic-bezier(.3,1.4,.5,1)}.msb[hidden]{display:none}.msh{font-family:Fraunces,serif;font-style:italic;font-size:22px;font-weight:700}.msb p{margin:6px 0 12px;font-size:14.5px;line-height:1.5}.msb button{min-height:42px;padding:0 18px;border:0;border-radius:999px;background:#0f3d2e;color:#fff;font:inherit;font-weight:700}@keyframes msin{from{transform:scale(.9);opacity:0}}
 .lockb{margin:12px 0;padding:12px 14px;border-radius:16px;background:var(--accbg);color:var(--acc);font-weight:700;font-size:14px}.lockb[hidden]{display:none}
 body.locked #addc,body.locked #dayc,body.locked #ogrid{opacity:.6}body.locked #list .rm,body.locked #list .ed{display:none}
 .credit{max-width:760px;margin:4px auto 0;padding:8px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:12px;line-height:1.5;color:var(--mute);letter-spacing:.01em}
@@ -240,6 +241,7 @@ td.good,td.bad{font-weight:700}
 </header>
 <main class="wrap">
  <div id="wkbk" class="wkbk" hidden><div><b>🗓️ Haftalık yedek zamanı</b><span id="wkbkt">Son yedeğin üzerinden 7 gün geçti. Tek dokunuşla telefona kaydedin.</span></div><div class="wkbkb"><button type="button" id="wkbkgo">📥 Yedeği indir</button><button type="button" id="wkbkno" class="link">Sonra</button></div></div>
+ <div id="msb" class="msb" hidden><div class="msh">🎉 Tebrikler Zeynep!</div><p id="mst"></p><button type="button" id="msok">Teşekkürler 💚</button></div>
  <div id="lockb" class="lockb" hidden>🔒 Bu gün kilitli. Son 2 gün (bugün ve dün) dışındaki kayıtlar yalnızca görüntülenebilir.</div>
  <section class="card" id="addc">
   <h2>🔥 Kalori Ekle</h2>
@@ -308,7 +310,7 @@ td.good,td.bad{font-weight:700}
   <h2>Gelişim paneli</h2>
   <p class="hint" id="cmph" style="margin:-6px 0 10px"></p>
   <div class="cards" id="cmp"></div>
-  <div class="rng" role="group" aria-label="Dönem"><button data-r="7">7 gün</button><button data-r="30">30 gün</button><button data-r="90">90 gün</button></div>
+  <div class="rng" role="group" aria-label="Dönem"><button data-r="7">7 gün</button><button data-r="30">30 gün</button><button data-r="90">90 gün</button><button data-r="0">Tümü</button></div>
   <p class="sumline" id="psum"></p>
   <div class="cards" id="pstat"></div>
   <h3 class="sub">Kilo seyri</h3>
@@ -345,7 +347,7 @@ td.good,td.bad{font-weight:700}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 21 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 22 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler yaklaşık tahmindir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1058,7 +1060,14 @@ function useDb(db,id){DB=db;mode="db";P="data/users/"+id+"/lists/";setSync("Yük
 let tt;function toast(m,undo){$("#tmsg").textContent=m;const b=$("#tbtn");b.hidden=!undo;b.onclick=()=>{undo();$("#toast").hidden=true};$("#toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("#toast").hidden=true,undo?6000:4000)}
 
 /* çizim */
-function render(){{const lk=locked(date);document.body.classList.toggle("locked",lk);const b=$("#lockb");if(b)b.hidden=!lk;document.querySelectorAll("#addc input,#addc select,#addc button,#dayc input,#dayc button,#ogrid input").forEach(el=>{el.disabled=lk})}
+let msDone=false;
+function checkMs(){if(msDone||!mode||!(data.ayar&&data.ayar.genel))return;const f=firstW(),cur=lastW(today());if(!f||!cur)return;msDone=true;
+ const lost=f.w-cur,m=Math.floor(lost/2+1e-9),seen=+(setv().ms||0);if(m<1||m<=seen)return;
+ const fd=pd(f.d).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+ const L=["Her gün attığın küçük adımlar büyük bir fark yarattı.","Kararlılığın gerçekten ilham verici.","Bu tempoyla hedefine her gün biraz daha yaklaşıyorsun.","Kendinle gurur duymayı hak ediyorsun."];
+ $("#mst").innerHTML=`${esc(fd)} tarihinde <b>${fmt1(f.w)} kg</b>'dın, şimdi <b>${fmt1(cur)} kg</b>'sın. Tam <b>${fmt1(lost)} kg</b> verdin ve <b>${m*2} kg</b> barajını geçtin! ${L[m%L.length]}`;
+ $("#msb").hidden=false;setTimeout(()=>putSet({ms:m}),800)}
+function render(){setTimeout(checkMs,0);{const lk=locked(date);document.body.classList.toggle("locked",lk);const b=$("#lockb");if(b)b.hidden=!lk;document.querySelectorAll("#addc input,#addc select,#addc button,#dayc input,#dayc button,#ogrid input").forEach(el=>{el.disabled=lk})}
  renderHead();renderList();renderDay();renderWeek();renderSet();renderRecent();renderPanel();renderHafta()}
 function renderHead(){const s=setv(),t=dayTotal(date),isT=date===today();
  const dl=pd(date).toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
@@ -1146,14 +1155,15 @@ function renderPanel(){const s=setv(),T=st(date),Y=st(addD(date,-1));const isT=d
  c.push(cd("Spor",spT,"","",T.sp?"good":"neu","Dün: "+spY));
  $("#cmp").innerHTML=c.join("");
  for(const b of document.querySelectorAll("#panelc .rng button"))b.setAttribute("aria-pressed",String(+b.dataset.r===range));
- const days=[...Array(range)].map((_,i)=>st(addD(date,i-range+1)));
+ const fw=firstW(),rg=range||Math.max(7,fw?Math.round((pd(date)-pd(fw.d))/864e5)+1:7),lb=range?`Son ${range} günde`:(fw?pd(fw.d).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})+" tarihinden bu yana":"Tüm kayıtlarda");
+ const days=[...Array(rg)].map((_,i)=>st(addD(date,i-rg+1)));
  const ws=days.filter(x=>x.w),ks=days.filter(x=>x.k>0);
  const avg=a=>a.length?a.reduce((p,q)=>p+q,0)/a.length:0;
  const wch=ws.length>1?ws[ws.length-1].w-ws[0].w:null;
  const surplus=ks.reduce((p,x)=>p+x.k-maxFor(x.d),0);
  const spN=days.filter(x=>x.sp===true).length;
  $("#psum").textContent=!days.some(x=>x.has)?"Bu dönemde kayıt yok.":
-  (wch!==null?(wch<0?`Son ${range} günde ${fmt1(-wch)} kg verdiniz. `:wch>0?`Son ${range} günde ${fmt1(wch)} kg aldınız. `:`Son ${range} günde kilonuz değişmedi. `):`Kilo değişimi için en az iki ölçüm gerekiyor. `)+
+  (wch!==null?(wch<0?`${lb} ${fmt1(-wch)} kg verdiniz. `:wch>0?`${lb} ${fmt1(wch)} kg aldınız. `:`${lb} kilonuz değişmedi. `):`Kilo değişimi için en az iki ölçüm gerekiyor. `)+
   (ks.length?(surplus>0?`Kayıtlı günlerde max miktarın toplam ${fmt(surplus)} kcal üstüne çıktınız.`:`Kayıtlı günlerde max miktarın toplam ${fmt(-surplus)} kcal altında kaldınız.`):"");
  const dd=days.filter(x=>x.def!=null),tdef=dd.reduce((a,x)=>a+x.def,0),tdef2=dd.reduce((a,x)=>a+x.def+x.hk,0);
  const st2=[...(dd.length?[cd("Toplam kalori açığı",fmt(tdef),"kcal","","","≈ "+fmt1(tdef/7700)+" kg yağa denk"),cd("Toplam açık (harcanan dahil)",fmt(tdef2),"kcal","","","≈ "+fmt1(tdef2/7700)+" kg yağa denk"),cd("Ort. günlük açık",fmt(tdef/dd.length),"kcal","","",dd.length+" gün")]:[]),cd("Ort. alınan",ks.length?fmt(avg(ks.map(x=>x.k))):"–","kcal","","",ks.length+" kayıtlı gün"),
@@ -1281,6 +1291,7 @@ $("#tform").addEventListener("submit",ev=>{ev.preventDefault();const n=$("#tn").
  const s=setv();if(s.trk.some(x=>norm(x.n)===norm(n))){toast("Bu sayaç zaten var.");return}putSet({trk:[...s.trk,{n,u}]});$("#tn").value=""});
 $("#tlist").addEventListener("click",ev=>{const b=ev.target.closest("[data-rt]");if(!b)return;const s=setv();const old=s.trk;const tr=old.filter((_,i)=>i!==+b.dataset.rt);putSet({trk:tr});toast("Sayaç kaldırıldı (kayıtlı değerler silinmedi)",()=>putSet({trk:old}))});
 
+$("#msok").onclick=()=>{$("#msb").hidden=true};
 $("#panelc").querySelector(".rng").addEventListener("click",ev=>{const b=ev.target.closest("[data-r]");if(b){range=+b.dataset.r;renderPanel()}});
 const wro=new ResizeObserver(()=>drawW());wro.observe($("#wchart"));
 /* yedek */
