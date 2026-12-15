@@ -283,6 +283,13 @@ td.good,td.bad{font-weight:700}
   <p class="hint" id="wavg"></p>
   <details class="olc" style="margin-top:16px" id="olc"><summary>Vücut ölçüleri (cm) <span id="olcs"></span></summary><div class="ogrid" id="ogrid"></div><p class="hint">Bir ölçü, siz yenisini girene kadar sonraki günlerde de geçerli sayılır (soluk yazılır). Yeni ölçü girdiğiniz gün kaydedilir; önceki ölçüler kendi günlerinde kalır.</p></details>
  </section>
+ <section class="card full" id="haftac">
+  <h2>Haftalık özet</h2>
+  <p class="hint" id="hfh" style="margin:-6px 0 10px"></p>
+  <div class="cards" id="hfc"></div>
+  <h3 class="sub">Geçmiş haftalar</h3>
+  <div class="scroll"><table id="hft"></table></div>
+ </section>
  <section class="card full" id="panelc">
   <h2>Gelişim paneli</h2>
   <p class="hint" id="cmph" style="margin:-6px 0 10px"></p>
@@ -323,7 +330,7 @@ td.good,td.bad{font-weight:700}
    <label class="pri" style="display:grid;place-items:center;min-height:44px;border-radius:999px;color:#fff;cursor:pointer;margin:0">Yedekten yükle<input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden></label>
   </div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 4 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 5 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler sizin ya da Claude'un tahminidir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1032,7 +1039,7 @@ function useDb(db,id){DB=db;mode="db";P="data/users/"+id+"/lists/";setSync("Yük
 let tt;function toast(m,undo){$("#tmsg").textContent=m;const b=$("#tbtn");b.hidden=!undo;b.onclick=()=>{undo();$("#toast").hidden=true};$("#toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("#toast").hidden=true,undo?6000:4000)}
 
 /* çizim */
-function render(){renderHead();renderList();renderDay();renderWeek();renderSet();renderRecent();renderPanel()}
+function render(){renderHead();renderList();renderDay();renderWeek();renderSet();renderRecent();renderPanel();renderHafta()}
 function renderHead(){const s=setv(),t=dayTotal(date),isT=date===today();
  const dl=pd(date).toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
  $("#dlabel").textContent=isT?"Bugün, "+dl:dl;$("#today").hidden=isT;$("#next").disabled=isT;
@@ -1150,6 +1157,24 @@ function drawW(){const sv=$("#wchart");if(!sv)return;const W=sv.clientWidth||300
  g+=`<polyline fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round" points="${p.map(x=>X(x.i)+","+Yv(x.w)).join(" ")}"/>`;
  g+=p.map(x=>`<circle cx="${X(x.i)}" cy="${Yv(x.w)}" r="4" fill="var(--red)"><title>${esc(fmt1(x.w))} kg</title></circle>`).join("");
  sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.innerHTML=g}
+/* haftalık özet */
+function monday(d){const x=pd(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return ds(x)}
+function weekStat(m){const td=today();const days=[...Array(7)].map((_,i)=>addD(m,i)).filter(d=>d<=td);
+ let ta=0,n=0,hk=0,k=0;for(const d of days){const L=data.gun[d]||{},t=dayTotal(d),h=+L.hk||0,B=bmr(d);if(B&&(t>0||h)){ta+=B-t+h;n++}hk+=h;k+=t}
+ const ws=days.filter(d=>data.gun[d]&&data.gun[d].w);const end=ws.length?+data.gun[ws[ws.length-1]].w:null;
+ let start=null;for(let i=1;i<=60&&start==null;i++){const x=data.gun[addD(m,-i)];if(x&&x.w)start=+x.w}
+ if(start==null&&ws.length>1)start=+data.gun[ws[0]].w;
+ return{m,days:days.length,ta,n,hk,k,start,end,lost:start!=null&&end!=null?Math.round((start-end)*100)/100:null}}
+function renderHafta(){const m=monday(date),W=weekStat(m),P=weekStat(addD(m,-7));
+ const lab=d=>pd(d).toLocaleDateString("tr-TR",{day:"numeric",month:"short"});
+ $("#hfh").textContent=lab(m)+" – "+lab(addD(m,6))+" haftası (Pazartesi–Pazar)";
+ const c=[cd("Haftalık toplam kalori açığı",W.n?fmt(W.ta):"–","kcal",W.n&&P.n?sgn(W.ta-P.ta)+" kcal geçen haftaya göre":"",W.n&&P.n?tone(W.ta-P.ta,false):"neu",W.n?W.n+" gün · ≈ "+fmt1(W.ta/7700)+" kg yağa denk":"Bu hafta kayıt yok"),
+  cd("Bu hafta verilen kilo",W.lost==null?"–":fmt1(Math.abs(W.lost)),W.lost==null?"":W.lost>=0?"kg verildi":"kg alındı",W.lost!=null&&P.lost!=null?"Geçen hafta: "+(P.lost>=0?fmt1(P.lost)+" kg verildi":fmt1(-P.lost)+" kg alındı"):"","neu",W.start!=null&&W.end!=null?fmt1(W.start)+" → "+fmt1(W.end)+" kg":"Hafta içinde tartı gerekli"),
+  cd("Haftalık alınan",fmt(W.k),"kcal","","",W.days?"Günlük ort. "+fmt(W.k/Math.max(1,W.n||W.days))+" kcal":""),
+  cd("Haftalık harcanan",fmt(W.hk),"kcal","","","")];
+ $("#hfc").innerHTML=c.join("");
+ const rows=[...Array(8)].map((_,i)=>weekStat(addD(m,-7*i))).filter(w=>w.n||w.end!=null);
+ $("#hft").innerHTML=`<thead><tr><th>Hafta</th><th>Toplam açık</th><th>≈ kg yağ</th><th>Verilen kg</th><th>Kilo</th><th>Gün</th></tr></thead><tbody>`+(rows.length?rows.map(w=>`<tr><td>${esc(lab(w.m)+" – "+lab(addD(w.m,6)))}</td><td>${w.n?fmt(w.ta):"–"}</td><td>${w.n?esc(fmt1(w.ta/7700)):"–"}</td><td class="${w.lost==null?"":w.lost>0?"good":w.lost<0?"bad":""}">${w.lost==null?"–":esc((w.lost>0?"−":w.lost<0?"+":"")+fmt1(Math.abs(w.lost)))}</td><td>${w.end!=null?esc(fmt1(w.end)):"–"}</td><td>${w.n}</td></tr>`).join(""):`<tr><td colspan="6" style="text-align:start">Kayıt yok.</td></tr>`)+"</tbody>"}
 /* arama ve ekleme */
 const q=$("#q"),sug=$("#sug");let hits=[],act=0;
 function search(){const t=norm(q.value);$("#newbox").hidden=true;
