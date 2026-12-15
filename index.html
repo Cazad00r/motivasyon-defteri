@@ -58,6 +58,8 @@ label input,label select{margin-top:6px;color:var(--ink);font-weight:500}
 .bar1{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .bar1>span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bklink{margin-top:10px;padding:12px;border-radius:14px;background:rgba(196,242,92,.16);display:grid;gap:8px}.bklink .bkh{font-size:12.5px;opacity:.75}.bklink .bka,.bklink .bks{display:block;text-align:center;padding:12px;border-radius:999px;background:#0f3d2e;color:#fff;font-weight:700;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer;word-break:break-all}.bklink .bks{background:#c4f25c;color:#0f3d2e}
+.wkbk{margin:12px 0;padding:14px;border-radius:18px;background:#c4f25c;color:#0f3d2e;display:grid;gap:10px;box-shadow:0 6px 20px rgba(15,61,46,.15)}.wkbk span{display:block;font-size:13px;margin-top:2px;opacity:.85}.wkbkb{display:flex;gap:10px;align-items:center}.wkbkb button#wkbkgo{flex:1;min-height:44px;border:0;border-radius:999px;background:#0f3d2e;color:#fff;font:inherit;font-weight:700}.wkbkb .link{background:none;border:0;color:#0f3d2e;font:inherit;text-decoration:underline}
+.wkbk[hidden],.bklink[hidden]{display:none}
 .credit{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.6);letter-spacing:.01em}
 .plink{color:var(--hd);background:var(--lime);font-size:14px;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:999px}
 .sync{font-size:13px;opacity:.75}
@@ -230,6 +232,7 @@ td.good,td.bad{font-weight:700}
  </div>
 </header>
 <main class="wrap">
+ <div id="wkbk" class="wkbk" hidden><div><b>🗓️ Haftalık yedek zamanı</b><span id="wkbkt">Son yedeğin üzerinden 7 gün geçti. Tek dokunuşla telefona kaydedin.</span></div><div class="wkbkb"><button type="button" id="wkbkgo">📥 Yedeği indir</button><button type="button" id="wkbkno" class="link">Sonra</button></div></div>
  <section class="card" id="addc">
   <h2>🔥 Kalori Ekle</h2>
   <form class="row" id="mform" style="margin:0 0 16px">
@@ -334,7 +337,7 @@ td.good,td.bad{font-weight:700}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 16 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 17 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler sizin ya da Claude'un tahminidir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1274,21 +1277,29 @@ function loadBackup(txt){let j;try{j=JSON.parse(txt)}catch(e){toast("Yedek okuna
  const d=j&&j.data?j.data:j;if(!d||typeof d!=="object"||!d.kayit&&!d.gun){toast("Bu bir defter yedeği değil.");return}
  for(const c of Object.keys(data)){const v=d[c];if(v&&typeof v==="object"&&!Array.isArray(v))data[c]=Object.assign({},data[c],v)}
  FC=null;saveLocal();render();toast("Yedek yüklendi: "+Object.keys(data.gun).length+" gün, "+Object.keys(data.kayit).length+" kalem")}
-$("#bkdl").onclick=()=>{try{const b=new Blob([bkText()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="motivasyon-defteri-yedek-"+today()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast("Dosya oluşturulamadı; Yedeği kopyala'yı kullanın.")}};
+$("#bkdl").onclick=()=>{markBk();try{const b=new Blob([bkText()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="motivasyon-defteri-yedek-"+today()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast("Dosya oluşturulamadı; Yedeği kopyala'yı kullanın.")}};
 let bkUrl=null;
 function bkName(){const d=new Date(),z=n=>String(n).padStart(2,"0");return"motivasyon-defteri-yedek-"+today()+"-"+z(d.getHours())+z(d.getMinutes())+".json"}
 function showBkLink(t){const n=bkName(),b=new Blob([t],{type:"application/json"});if(bkUrl)URL.revokeObjectURL(bkUrl);bkUrl=URL.createObjectURL(b);
  let f=null;try{f=new File([t],n,{type:"application/json"});if(!(navigator.canShare&&navigator.canShare({files:[f]})))f=null}catch(e){f=null}
  const box=$("#bklink"),d=new Date();box.innerHTML=`<div class="bkh">Yedek hazır · ${d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})} itibarıyla</div><a class="bka" href="${bkUrl}" download="${n}">📥 Yedeği indir (JSON)</a><div class="bkh" style="text-align:center">${esc(n)}</div>`+(f?`<button type="button" class="bks" id="bkshare">📤 Paylaş / Dosyalar'a kaydet</button>`:"");box.hidden=false;
  if(f)$("#bkshare").onclick=()=>navigator.share({files:[f],title:"Motivasyon Defteri yedeği"}).catch(()=>{})}
-$("#bkcp").onclick=async()=>{const t=bkText();showBkLink(t);try{await navigator.clipboard.writeText(t);toast("Yedek panoya kopyalandı; indirme bağlantısı hazır.")}catch(e){$("#bktx").value=t;toast("İndirme bağlantısı hazır.")}};
+
+const LBK="md-son-yedek";function markBk(){try{localStorage.setItem(LBK,String(Date.now()))}catch(e){}$("#wkbk").hidden=true}
+function bkDue(){let t=0;try{t=+localStorage.getItem(LBK)||0}catch(e){}return Date.now()-t>=7*864e5}
+async function quickBk(){const t=bkText(),n=bkName();try{const f=new File([t],n,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Motivasyon Defteri yedeği"});markBk();toast("Haftalık yedek kaydedildi.");return}}catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);markBk();toast("Haftalık yedek indirildi.")}
+$("#wkbkgo").onclick=quickBk;$("#wkbkno").onclick=()=>{$("#wkbk").hidden=true};
+function checkWk(){if(bkDue()&&Object.keys(data.gun||{}).length){let t=0;try{t=+localStorage.getItem(LBK)||0}catch(e){}$("#wkbkt").textContent=t?"Son yedeğin üzerinden "+Math.floor((Date.now()-t)/864e5)+" gün geçti. Tek dokunuşla telefona kaydedin.":"Bu telefonda henüz yedek alınmadı. Tek dokunuşla telefona kaydedin.";$("#wkbk").hidden=false}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkWk()});
+$("#bkcp").onclick=async()=>{const t=bkText();showBkLink(t);markBk();try{await navigator.clipboard.writeText(t);toast("Yedek panoya kopyalandı; indirme bağlantısı hazır.")}catch(e){$("#bktx").value=t;toast("İndirme bağlantısı hazır.")}};
 $("#bkfile").onchange=ev=>{const f=ev.target.files[0];if(!f)return;f.text().then(loadBackup);ev.target.value=""};
 $("#bkpaste").onclick=()=>loadBackup($("#bktx").value);
 
 render();
 
 /* başlat */
-(async()=>{useLocal("");try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(async()=>{useLocal("");setTimeout(checkWk,1200);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{});
   let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()})}return;let done=false;
  const fallback=m=>{if(done)return;done=true;useLocal(m)};
