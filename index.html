@@ -330,7 +330,7 @@ td.good,td.bad{font-weight:700}
    <label class="pri" style="display:grid;place-items:center;min-height:44px;border-radius:999px;color:#fff;cursor:pointer;margin:0">Yedekten yükle<input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden></label>
   </div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 5 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 6 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler sizin ya da Claude'un tahminidir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -967,6 +967,7 @@ Agave şurubu|310|20|yemek kaşığı:20
 Krem şanti|260|20|yemek kaşığı:10`;
 
 const OLC=[["gogus","Göğüs"],["bel","İnce bel"],["gobek","Göbek"],["basen","Basen"],["bacak","Bacak"],["sagbacak","Sağ bacak"],["solbacak","Sol bacak"],["sagkol","Sağ kol"],["solkol","Sol kol"]];
+const EMO={"su":"💧","bitki çayı":"🍵","kahve":"☕","yeşil çay":"🍵"};const emo=n=>{const e=EMO[String(n).toLocaleLowerCase("tr")];return e?" "+e:""};
 const MEALS=["Kahvaltı","Öğle","Akşam","Ara öğün"];
 const DEF={goal:1000,trk:[{n:"Su",u:"litre"},{n:"Bitki çayı",u:"bardak"}]};
 const $=s=>document.querySelector(s);
@@ -1048,7 +1049,7 @@ function renderHead(){const s=setv(),t=dayTotal(date),isT=date===today();
  $("#ring").style.setProperty("--p",Math.min(100,t/G*100));$("#ring").classList.toggle("over",r<0);
  $("#progi").style.width=Math.min(100,t/G*100)+"%";$("#prog").classList.toggle("over",r<0);
  const L=dayLog(date);
- const B=bmr(date);const TA=B&&(t>0||L.hk)?B-t+(+L.hk||0):null;$("#totdef").innerHTML=TA!=null?`<span>Günlük toplam kalori açığı</span><b>${esc(fmt(TA))} kcal</b><small>(BMR ${esc(fmt(B))} − alınan ${esc(fmt(t))} + harcanan ${esc(fmt(+L.hk||0))})</small>`:"";$("#chips").innerHTML=(L.hk?`<span class="chip">Harcanan <b>${esc(fmt(L.hk))}</b> kcal</span><span class="chip">Net <b>${esc(fmt(t-L.hk))}</b> kcal</span>`:"")+(L.sp!=null?`<span class="chip">Spor <b>${L.sp?"yapıldı":"yapılmadı"}</b></span>`:"")+(L.w?`<span class="chip"><b>${esc(fmt1(L.w))}</b> kg</span>`:"")+s.trk.map(x=>`<span class="chip">${esc(x.n)} <b>${esc(fmt2((L.c||{})[x.n]))}</b> ${esc(x.u)}</span>`).join("");
+ const B=bmr(date);const TA=B&&(t>0||L.hk)?B-t+(+L.hk||0):null;$("#totdef").innerHTML=TA!=null?`<span>Günlük toplam kalori açığı</span><b>${esc(fmt(TA))} kcal</b><small>(BMR ${esc(fmt(B))} − alınan ${esc(fmt(t))} + harcanan ${esc(fmt(+L.hk||0))})</small>`:"";$("#chips").innerHTML=(L.hk?`<span class="chip">Harcanan <b>${esc(fmt(L.hk))}</b> kcal</span><span class="chip">Net <b>${esc(fmt(t-L.hk))}</b> kcal</span>`:"")+(L.sp!=null?`<span class="chip">Spor <b>${L.sp?"yapıldı":"yapılmadı"}</b></span>`:"")+(L.w?`<span class="chip"><b>${esc(fmt1(L.w))}</b> kg</span>`:"")+s.trk.map(x=>`<span class="chip">${esc(x.n)}${emo(x.n)} <b>${esc(fmt2((L.c||{})[x.n]))}</b> ${esc(x.u)}</span>`).join("");
  const es=dayEntries(date);
  $("#meals").innerHTML=MEALS.map(m=>`<div>${m}<b>${fmt(es.filter(e=>e.m===m).reduce((a,e)=>a+(+e.k||0),0))}</b></div>`).join("");
  $("#listh").textContent=isT?"Bugün yenenler":"Bu gün yenenler"}
@@ -1078,7 +1079,7 @@ function renderDay(){const L=dayLog(date),s=setv();
  $("#net").textContent=L.hk?"Net: "+fmt(dayTotal(date)-L.hk)+" kcal (alınan − harcanan)":"";
  let prevW=null;for(let i=1;i<=60&&prevW==null;i++){const x=data.gun[addD(date,-i)];if(x&&x.w)prevW={w:x.w,i}}
  $("#kgdiff").textContent=L.w&&prevW?((L.w-prevW.w>=0?"+":"")+fmt1(L.w-prevW.w)+" kg ("+(prevW.i===1?"dünden":prevW.i+" gün önceden")+")"):prevW?"Son ölçüm: "+fmt1(prevW.w)+" kg":"";
- $("#trk").innerHTML=s.trk.map((x,i)=>{const v=+(L.c||{})[x.n]||0;return`<div class="trk"><div class="n">${esc(x.n)}<small>${esc(x.u)}${stepOf(x.u)<1?" · her basış 0,5 L (500 ml)":""}</small></div><button data-t="${i}" data-d="-1" aria-label="${esc(x.n)} azalt">−</button><output>${esc(fmt2(v))}</output><button data-t="${i}" data-d="1" aria-label="${esc(x.n)} artır">+</button></div>`}).join("");
+ $("#trk").innerHTML=s.trk.map((x,i)=>{const v=+(L.c||{})[x.n]||0;return`<div class="trk"><div class="n">${esc(x.n)}${emo(x.n)}<small>${esc(x.u)}${stepOf(x.u)<1?" · her basış 0,5 L (500 ml)":""}</small></div><button data-t="${i}" data-d="-1" aria-label="${esc(x.n)} azalt">−</button><output>${esc(fmt2(v))}</output><button data-t="${i}" data-d="1" aria-label="${esc(x.n)} artır">+</button></div>`}).join("");
  {const o=L.o||{};const pv=k=>{for(let i=1;i<=730;i++){const x=data.gun[addD(date,-i)];if(x&&x.o&&x.o[k])return{v:+x.o[k],i}}return null};
   if(!$("#ogrid").children.length)$("#ogrid").innerHTML=OLC.map(([k,n])=>`<label>${n}<input data-o="${k}" type="number" inputmode="decimal" min="0" step="0.1" placeholder="cm"><small></small></label>`).join("");
   let cnt=0,car=0;for(const inp of document.querySelectorAll("#ogrid input")){const k=inp.dataset.o;const v=o[k];const p=pv(k);if(v)cnt++;else if(p)car++;
