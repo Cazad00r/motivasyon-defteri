@@ -242,6 +242,7 @@ td.good,td.bad{font-weight:700}
 </header>
 <main class="wrap">
  <div id="wkbk" class="wkbk" hidden><div><b>🗓️ Haftalık yedek zamanı</b><span id="wkbkt">Son yedeğin üzerinden 7 gün geçti. Tek dokunuşla telefona kaydedin.</span></div><div class="wkbkb"><button type="button" id="wkbkgo">📥 Yedeği indir</button><button type="button" id="wkbkno" class="link">Sonra</button></div></div>
+ <div id="rcb" class="msb" hidden><div class="msh">💫 Günün motivasyonu</div><p id="rct"></p><button type="button" id="rcok" class="msx2" aria-label="Kapat">×</button></div>
  <div id="msb" class="msb" hidden><div class="msh">🎉 Tebrikler Zeynep!</div><p id="mst"></p><button type="button" id="msok" class="msx2" aria-label="Kapat">×</button></div>
  <div id="lockb" class="lockb" hidden>🔒 Bu gün kilitli. Son 2 gün (bugün ve dün) dışındaki kayıtlar yalnızca görüntülenebilir.</div>
  <section class="card" id="addc">
@@ -350,7 +351,7 @@ td.good,td.bad{font-weight:700}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 28 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 29 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler yaklaşık tahmindir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1064,6 +1065,27 @@ function useDb(db,id){DB=db;mode="db";P="data/users/"+id+"/lists/";setSync("Yük
 let tt;function toast(m,undo){$("#tmsg").textContent=m;const b=$("#tbtn");b.hidden=!undo;b.onclick=()=>{undo();$("#toast").hidden=true};$("#toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("#toast").hidden=true,undo?6000:4000)}
 
 /* çizim */
+
+/* rastgele motivasyon kartları */
+let rcDone=false;
+function rcFacts(){const T=today(),S=startW(),cur=lastW(T),tw=+((setv().prof||{}).tw)||0,out=[];
+ const fd=d=>pd(d).toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
+ if(S&&cur&&S.w>cur){const l=S.w-cur,dd=Math.max(1,Math.round((pd(T)-pd(S.d))/864e5));
+  out.push(`${fd(S.d)} tarihinden bu yana <b>${fmt1(l)} kg</b> verdin. Bu, yaklaşık <b>${Math.round(l*2)}</b> paket tereyağı (250 g) kadar yük demek! 🧈`);
+  out.push(`Ortalama haftada <b>${fmt1(l/dd*7)} kg</b> veriyorsun. Sağlıklı ve istikrarlı bir tempo bu, aynen devam! 🌿`);
+  out.push(`Bu yolculuğa başlayalı <b>${dd}</b> gün oldu. Her biri hedefine atılmış bir adım. 👣`)}
+ if(tw&&cur&&cur>tw)out.push(`Hedefine yalnızca <b>${fmt1(cur-tw)} kg</b> kaldı. Bitiş çizgisi her geçen gün daha da yakın! 🏁`);
+ const ws=Object.keys(data.gun).filter(k=>data.gun[k].w).sort();
+ if(ws.length){const mn=ws.reduce((a,k)=>+data.gun[k].w<+data.gun[a].w?k:a,ws[0]);if(cur&&+data.gun[mn].w===cur)out.push(`Şu an <b>en düşük kilondasın</b> (${fmt1(cur)} kg). Yeni bir rekor kırdın! 🏆`);}
+ let sp=0,wt=0,wd=0,df=0;for(let i=0;i<7;i++){const d=addD(T,-i),g=data.gun[d]||{};if(g.sp===true)sp++;const w=+((g.c||{})["Su"])||0;if(w>0){wt+=w;wd++}const B=bmr(d),k=dayTotal(d);if(B&&k>0)df+=B-k+(+g.hk||0)}
+ if(sp>=2)out.push(`Son 7 günde <b>${sp} gün</b> spor yaptın. Bedenin sana teşekkür ediyor! 🧘‍♀️`);
+ if(wd>=3)out.push(`Son günlerde ortalama <b>${fmt1(wt/wd)} litre</b> su içiyorsun. Cildin ve metabolizman bayram ediyor! 💧`);
+ if(df>1500)out.push(`Son 7 günde toplam <b>${fmt(df)} kcal</b> açık verdin. Bu, yaklaşık <b>${fmt1(df/7700)} kg</b> yağa denk! 🔥`);
+ out.push("Mükemmel olmak zorunda değilsin, sadece devam etmen yeterli. Bugün de kendine iyi bak. 💚","Küçük adımlar, büyük değişimler yaratır. Bugünkü seçimlerin yarınki seni şekillendiriyor. ✨","Aynaya her baktığında, vazgeçmeyen o güçlü kadını gör. 🌸");
+ return out}
+function checkRc(){if(rcDone||!mode||!(data.ayar&&data.ayar.genel)||!$("#msb").hidden)return;rcDone=true;
+ const nx=+(setv().rcn||0);if(nx&&Date.now()<nx)return;const f=rcFacts();if(!f.length)return;
+ $("#rct").innerHTML=f[Math.floor(Math.random()*f.length)];$("#rcb").hidden=false}
 let msDone=false,msPend=0;
 function checkMs(){if(msDone||!mode||!(data.ayar&&data.ayar.genel))return;const f=startW(),cur=lastW(today());if(!f||!cur)return;msDone=true;
  const lost=f.w-cur,m=Math.floor(lost/2+1e-9),seen=+(setv().ms||0);if(m<1||m<=seen)return;
@@ -1072,7 +1094,7 @@ function checkMs(){if(msDone||!mode||!(data.ayar&&data.ayar.genel))return;const 
  const tw=+((setv().prof||{}).tw)||0,days=Math.round((pd(today())-pd(f.d))/864e5),pc=lost/f.w*100,gp=tw&&f.w>tw?Math.min(100,lost/(f.w-tw)*100):0;
  $("#mst").innerHTML=`Bu yolculuğa <b>${esc(fd)}</b> tarihinde <b>${fmt1(f.w)} kg</b> ile başladın. Bugün <b>${fmt1(cur)} kg</b>'sın. ${days} günde tam <b>${fmt1(lost)} kg</b> verdin ve <b>${m*2} kg</b> barajını geçtin! 🌸<br><span class="msx">Başlangıca göre %${pc.toLocaleString("tr-TR",{maximumFractionDigits:1})} daha hafifsin. ${L[m%L.length]}</span>`+(gp?`<span class="msg"><span>Hedefe yolculuk · ${fmt1(f.w)} → ${fmt1(tw)} kg</span><span class="msbar"><i style="width:${gp.toFixed(1)}%"></i></span><span>İlerleme: <b>%${Math.round(gp)}</b> · Hedefine <b>${fmt1(Math.max(0,cur-tw))} kg</b> kaldı. Sen bunu başarırsın! 💪</span></span>`:"");
  $("#msb").hidden=false;msPend=m}
-function render(){setTimeout(checkMs,0);{const lk=locked(date);document.body.classList.toggle("locked",lk);const b=$("#lockb");if(b)b.hidden=!lk;document.querySelectorAll("#addc input,#addc select,#addc button,#dayc input,#dayc button,#ogrid input").forEach(el=>{el.disabled=lk})}
+function render(){setTimeout(()=>{checkMs();checkRc()},0);{const lk=locked(date);document.body.classList.toggle("locked",lk);const b=$("#lockb");if(b)b.hidden=!lk;document.querySelectorAll("#addc input,#addc select,#addc button,#dayc input,#dayc button,#ogrid input").forEach(el=>{el.disabled=lk})}
  renderHead();renderList();renderDay();renderWeek();renderSet();renderRecent();renderPanel();renderHafta()}
 function renderHead(){const s=setv(),t=dayTotal(date),isT=date===today();
  const dl=pd(date).toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
@@ -1299,6 +1321,7 @@ $("#tform").addEventListener("submit",ev=>{ev.preventDefault();const n=$("#tn").
 $("#tlist").addEventListener("click",ev=>{const b=ev.target.closest("[data-rt]");if(!b)return;const s=setv();const old=s.trk;const tr=old.filter((_,i)=>i!==+b.dataset.rt);putSet({trk:tr});toast("Sayaç kaldırıldı (kayıtlı değerler silinmedi)",()=>putSet({trk:old}))});
 
 $("#msok").onclick=()=>{$("#msb").hidden=true;if(msPend)putSet({ms:msPend});msPend=0};
+$("#rcok").onclick=()=>{$("#rcb").hidden=true;putSet({rcn:Date.now()+Math.round((3+Math.random()*2.5)*864e5)})};
 $("#panelc").querySelector(".rng").addEventListener("click",ev=>{const b=ev.target.closest("[data-r]");if(b){range=+b.dataset.r;renderPanel()}});
 const wro=new ResizeObserver(()=>drawW());wro.observe($("#wchart"));
 /* yedek */
