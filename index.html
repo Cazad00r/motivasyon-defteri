@@ -323,7 +323,7 @@ td.good,td.bad{font-weight:700}
    <label class="pri" style="display:grid;place-items:center;min-height:44px;border-radius:999px;color:#fff;cursor:pointer;margin:0">Yedekten yükle<input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden></label>
   </div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 3 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 4 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler sizin ya da Claude'un tahminidir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1080,7 +1080,8 @@ function renderDay(){const L=dayLog(date),s=setv();
    else if(!v&&p){sm.textContent=pd(addD(date,-p.i)).toLocaleDateString("tr-TR",{day:"numeric",month:"short"})+" ölçümü geçerli";sm.className="neu"}else{sm.textContent="";sm.className=""}}
   $("#olcs").textContent=cnt?"· bu gün "+cnt+" yeni ölçü":car?"· önceki ölçüler geçerli":""}
  for(const b of document.querySelectorAll("#spor button"))b.setAttribute("aria-pressed",String(L.sp!=null&&String(+L.sp)===b.dataset.sp))}
-function renderWeek(){const s=setv();const days=[...Array(7)].map((_,i)=>addD(date,i-6));
+let wEnd=null;
+function renderWeek(){const s=setv();if(!wEnd||date>wEnd||date<addD(wEnd,-6))wEnd=date;const days=[...Array(7)].map((_,i)=>addD(wEnd,i-6));
  const tots=days.map(dayTotal);const gs=days.map(maxFor);const mx=Math.max(...gs.map(g=>g*1.15),...tots);
  $("#week").innerHTML=days.map((d,i)=>{const t=tots[i],L=data.gun[d];const lab=pd(d).toLocaleDateString("tr-TR",{weekday:"short",day:"numeric"});
   return`<button class="wk${d===date?" on":""}" data-d="${d}" aria-label="${lab} günü"><span style="text-align:start">${lab}</span><div class="b"><i class="${t>gs[i]?"ov":""}" style="width:${t/mx*100}%"></i><s style="left:${gs[i]/mx*100}%"></s></div><span>${t?fmt(t):"–"}</span><span class="w">${L&&L.w?fmt1(L.w):"–"}</span></button>`}).join("");
