@@ -57,6 +57,7 @@ label input,label select{margin-top:6px;color:var(--ink);font-weight:500}
 .top .link{background:none}
 .bar1{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .bar1>span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bklink{margin-top:10px;padding:12px;border-radius:14px;background:rgba(196,242,92,.16);display:grid;gap:8px}.bklink .bkh{font-size:12.5px;opacity:.75}.bklink .bka,.bklink .bks{display:block;text-align:center;padding:12px;border-radius:999px;background:#0f3d2e;color:#fff;font-weight:700;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer;word-break:break-all}.bklink .bks{background:#c4f25c;color:#0f3d2e}
 .credit{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.6);letter-spacing:.01em}
 .plink{color:var(--hd);background:var(--lime);font-size:14px;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:999px}
 .sync{font-size:13px;opacity:.75}
@@ -331,8 +332,9 @@ td.good,td.bad{font-weight:700}
    <button type="button" id="bkcp">Yedeği kopyala</button>
    <label class="pri" style="display:grid;place-items:center;min-height:44px;border-radius:999px;color:#fff;cursor:pointer;margin:0">Yedekten yükle<input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden></label>
   </div>
+  <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 15 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 16 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler sizin ya da Claude'un tahminidir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1273,7 +1275,13 @@ function loadBackup(txt){let j;try{j=JSON.parse(txt)}catch(e){toast("Yedek okuna
  for(const c of Object.keys(data)){const v=d[c];if(v&&typeof v==="object"&&!Array.isArray(v))data[c]=Object.assign({},data[c],v)}
  FC=null;saveLocal();render();toast("Yedek yüklendi: "+Object.keys(data.gun).length+" gün, "+Object.keys(data.kayit).length+" kalem")}
 $("#bkdl").onclick=()=>{try{const b=new Blob([bkText()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="motivasyon-defteri-yedek-"+today()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast("Dosya oluşturulamadı; Yedeği kopyala'yı kullanın.")}};
-$("#bkcp").onclick=async()=>{try{await navigator.clipboard.writeText(bkText());toast("Yedek panoya kopyalandı.")}catch(e){$("#bktx").value=bkText();$("#bktx").closest("details").open=true;toast("Kopyalanamadı; metin aşağıda, elle kopyalayın.")}};
+let bkUrl=null;
+function bkName(){const d=new Date(),z=n=>String(n).padStart(2,"0");return"motivasyon-defteri-yedek-"+today()+"-"+z(d.getHours())+z(d.getMinutes())+".json"}
+function showBkLink(t){const n=bkName(),b=new Blob([t],{type:"application/json"});if(bkUrl)URL.revokeObjectURL(bkUrl);bkUrl=URL.createObjectURL(b);
+ let f=null;try{f=new File([t],n,{type:"application/json"});if(!(navigator.canShare&&navigator.canShare({files:[f]})))f=null}catch(e){f=null}
+ const box=$("#bklink"),d=new Date();box.innerHTML=`<div class="bkh">Yedek hazır · ${d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})} itibarıyla</div><a class="bka" href="${bkUrl}" download="${n}">📥 Yedeği indir (JSON)</a><div class="bkh" style="text-align:center">${esc(n)}</div>`+(f?`<button type="button" class="bks" id="bkshare">📤 Paylaş / Dosyalar'a kaydet</button>`:"");box.hidden=false;
+ if(f)$("#bkshare").onclick=()=>navigator.share({files:[f],title:"Motivasyon Defteri yedeği"}).catch(()=>{})}
+$("#bkcp").onclick=async()=>{const t=bkText();showBkLink(t);try{await navigator.clipboard.writeText(t);toast("Yedek panoya kopyalandı; indirme bağlantısı hazır.")}catch(e){$("#bktx").value=t;toast("İndirme bağlantısı hazır.")}};
 $("#bkfile").onchange=ev=>{const f=ev.target.files[0];if(!f)return;f.text().then(loadBackup);ev.target.value=""};
 $("#bkpaste").onclick=()=>loadBackup($("#bktx").value);
 
