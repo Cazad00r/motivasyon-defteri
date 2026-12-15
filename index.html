@@ -350,7 +350,7 @@ td.good,td.bad{font-weight:700}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 27 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 28 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler yaklaşık tahmindir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1337,7 +1337,7 @@ render();
  mq.addEventListener&&mq.addEventListener("change",paint);paint()})();
 
 /* başlat */
-(async()=>{useLocal("");try{if(!localStorage.getItem("md-ms-sifir-3")){if(data.ayar&&data.ayar.genel&&data.ayar.genel.ms){delete data.ayar.genel.ms;saveLocal()}localStorage.setItem("md-ms-sifir-3","1")}}catch(e){}setTimeout(checkWk,1200);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(async()=>{useLocal("");try{if(!localStorage.getItem("md-ms-sifir-4")){if(data.ayar&&data.ayar.genel&&data.ayar.genel.ms){delete data.ayar.genel.ms;saveLocal()}localStorage.setItem("md-ms-sifir-4","1")}}catch(e){}setTimeout(checkWk,1200);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{});
   let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()})}return;let done=false;
  const fallback=m=>{if(done)return;done=true;useLocal(m)};
