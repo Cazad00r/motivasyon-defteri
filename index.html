@@ -261,7 +261,7 @@ td.good,td.bad{font-weight:700}
   </div>
   <div class="box" id="newbox" hidden>
    <p style="margin:0"><b id="newname"></b> listede yok. Değeri tahmin ettirin ya da kendiniz girin; bir kez kaydedince listenizde kalır.</p>
-   <div class="row" style="grid-template-columns:auto minmax(0,1fr)"><button id="ask" hidden>Claude ile tahmin et</button><span class="hint" id="askst" style="margin:0"></span></div>
+   <div class="row" style="grid-template-columns:auto minmax(0,1fr)"><button id="ask" hidden>Kaloriyi tahmin et</button><span class="hint" id="askst" style="margin:0"></span></div>
    <div class="row">
     <label>100 g'da kcal<input id="nk" type="number" inputmode="decimal" min="0" step="any"></label>
     <label>1 porsiyon (g)<input id="np" type="number" inputmode="decimal" min="0" step="any"></label>
@@ -342,8 +342,8 @@ td.good,td.bad{font-weight:700}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 19 · 15 Aralık</p>
-<p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler sizin ya da Claude'un tahminidir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 20 · 15 Aralık</p>
+<p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler yaklaşık tahmindir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
 <footer class="credit">✨ Bu uygulama Zeynep ALSAT için özel olarak üretilmiştir. Tüm hakları saklıdır.</footer>
@@ -1220,7 +1220,7 @@ async function ask(){const name=$("#newname").textContent;const b=$("#ask");b.di
   const k=num(r&&r.kcal100),p=num(r&&r.porsiyon),a=num(r&&r.adet);
   if(!(k>=0&&k<1000&&p>0))throw 0;
   $("#nk").value=Math.round(k);$("#np").value=Math.round(p);$("#na").value=a>0?Math.round(a):"";
-  $("#askst").textContent="";$("#nnote").textContent="Claude'un tahmini"+(r.not?": "+String(r.not).slice(0,140):"")+". Gerekirse düzeltin."}
+  $("#askst").textContent="";$("#nnote").textContent="Tahmini değer"+(r.not?": "+String(r.not).slice(0,140):"")+". Gerekirse düzeltin."}
  catch(e){$("#askst").textContent=e&&e.code==="rate_limited"?"Şu an çok istek var, biraz sonra deneyin.":"Tahmin alınamadı; değerleri elle girin."}
  b.disabled=false}
 function saveFood(){const n=$("#newname").textContent.trim(),k=num($("#nk").value),p=num($("#np").value),a=num($("#na").value);
