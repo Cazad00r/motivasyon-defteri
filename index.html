@@ -57,6 +57,7 @@ label input,label select{margin-top:6px;color:var(--ink);font-weight:500}
 .top .link{background:none}
 .bar1{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .bar1>span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.credit{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.6);letter-spacing:.01em}
 .plink{color:var(--hd);background:var(--lime);font-size:14px;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:999px}
 .sync{font-size:13px;opacity:.75}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px}
@@ -212,6 +213,7 @@ td.good,td.bad{font-weight:700}
 <header class="top">
  <div class="wrap">
   <div class="bar1"><h1>Zeynep'in Motivasyon Defteri</h1><span><a class="plink" href="#panelc">Gelişim paneli</a> · <span class="sync" id="sync">Yükleniyor…</span></span></div>
+  <p class="credit">✨ Bu uygulama Zeynep ALSAT için özel olarak üretilmiştir. Tüm hakları saklıdır.</p>
   <div class="hgrid">
    <div>
     <div class="datenav"><button class="nav" id="prev" aria-label="Önceki gün">‹</button><div><b id="dlabel"></b><button class="link" id="today" hidden>Bugüne dön</button></div><button class="nav" id="next" aria-label="Sonraki gün">›</button></div>
@@ -330,7 +332,7 @@ td.good,td.bad{font-weight:700}
    <label class="pri" style="display:grid;place-items:center;min-height:44px;border-radius:999px;color:#fff;cursor:pointer;margin:0">Yedekten yükle<input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden></label>
   </div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 14 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 15 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler sizin ya da Claude'un tahminidir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
