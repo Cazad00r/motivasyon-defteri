@@ -66,8 +66,8 @@ label input,label select{margin-top:6px;color:var(--ink);font-weight:500}
 .bklink{margin-top:10px;padding:12px;border-radius:14px;background:rgba(196,242,92,.16);display:grid;gap:8px}.bklink .bkh{font-size:12.5px;opacity:.75}.bklink .bka,.bklink .bks{display:block;text-align:center;padding:12px;border-radius:999px;background:#0f3d2e;color:#fff;font-weight:700;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer;word-break:break-all}.bklink .bks{background:#c4f25c;color:#0f3d2e}
 .wkbk{margin:12px 0;padding:14px;border-radius:18px;background:#c4f25c;color:#0f3d2e;display:grid;gap:10px;box-shadow:0 6px 20px rgba(15,61,46,.15)}.wkbk span{display:block;font-size:13px;margin-top:2px;opacity:.85}.wkbkb{display:flex;gap:10px;align-items:center}.wkbkb button#wkbkgo{flex:1;min-height:44px;border:0;border-radius:999px;background:#0f3d2e;color:#fff;font:inherit;font-weight:700}.wkbkb .link{background:none;border:0;color:#0f3d2e;font:inherit;text-decoration:underline}
 .wkbk[hidden],.bklink[hidden]{display:none}
-.msb{margin:12px 0;padding:16px;border-radius:20px;background:linear-gradient(135deg,#c4f25c,#8ee0a8);color:#0f3d2e;box-shadow:0 8px 24px rgba(15,61,46,.18);animation:msin .5s cubic-bezier(.3,1.4,.5,1)}.msb[hidden]{display:none}.msh{font-family:Fraunces,serif;font-style:italic;font-size:22px;font-weight:700}.msb p{margin:6px 0 0;font-size:14.5px;line-height:1.5}.msx{display:block;margin-top:6px;opacity:.85}.msg{display:grid;gap:6px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.45);font-size:13.5px}.msbar{height:10px;border-radius:999px;background:rgba(15,61,46,.15);overflow:hidden}.msbar i{display:block;height:100%;border-radius:999px;background:#0f3d2e}
-.msb{position:relative}.msb .msx2{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(15,61,46,.12);color:#0f3d2e;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}.msh{padding-right:40px}@keyframes msin{from{transform:scale(.9);opacity:0}}
+.msb{position:fixed!important;z-index:1000;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;margin:0 auto;max-width:520px;max-height:calc(100vh - 24px);overflow:auto;padding:16px;border-radius:20px;background:linear-gradient(135deg,#c4f25c,#8ee0a8);color:#0f3d2e;box-shadow:0 8px 24px rgba(15,61,46,.18);animation:msin .5s cubic-bezier(.3,1.4,.5,1)}.msb[hidden]{display:none}.msh{font-family:Fraunces,serif;font-style:italic;font-size:22px;font-weight:700}.msb p{margin:6px 0 0;font-size:14.5px;line-height:1.5}.msx{display:block;margin-top:6px;opacity:.85}.msg{display:grid;gap:6px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.45);font-size:13.5px}.msbar{height:10px;border-radius:999px;background:rgba(15,61,46,.15);overflow:hidden}.msbar i{display:block;height:100%;border-radius:999px;background:#0f3d2e}
+.msb .msx2{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(15,61,46,.12);color:#0f3d2e;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}.msh{padding-right:40px}@keyframes msin{from{transform:scale(.9);opacity:0}}
 .lockb{margin:12px 0;padding:12px 14px;border-radius:16px;background:var(--accbg);color:var(--acc);font-weight:700;font-size:14px}.lockb[hidden]{display:none}
 body.locked #addc,body.locked #dayc,body.locked #ogrid{opacity:.6}body.locked #list .rm,body.locked #list .ed{display:none}
 .credit{max-width:760px;margin:4px auto 0;padding:8px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:12px;line-height:1.5;color:var(--mute);letter-spacing:.01em}
@@ -348,7 +348,7 @@ td.good,td.bad{font-weight:700}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 25 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 26 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler yaklaşık tahmindir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1332,7 +1332,7 @@ render();
  mq.addEventListener&&mq.addEventListener("change",paint);paint()})();
 
 /* başlat */
-(async()=>{useLocal("");try{if(!localStorage.getItem("md-ms-sifir-1")){if(data.ayar&&data.ayar.genel&&data.ayar.genel.ms){delete data.ayar.genel.ms;saveLocal()}localStorage.setItem("md-ms-sifir-1","1")}}catch(e){}setTimeout(checkWk,1200);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(async()=>{useLocal("");try{if(!localStorage.getItem("md-ms-sifir-2")){if(data.ayar&&data.ayar.genel&&data.ayar.genel.ms){delete data.ayar.genel.ms;saveLocal()}localStorage.setItem("md-ms-sifir-2","1")}}catch(e){}setTimeout(checkWk,1200);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{});
   let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()})}return;let done=false;
  const fallback=m=>{if(done)return;done=true;useLocal(m)};
