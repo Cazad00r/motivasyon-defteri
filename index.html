@@ -57,6 +57,12 @@ label input,label select{margin-top:6px;color:var(--ink);font-weight:500}
 .top .link{background:none}
 .bar1{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .bar1>span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tsw{position:relative;width:62px;height:32px;border-radius:999px;border:0;padding:0;cursor:pointer;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);display:inline-flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:14px;line-height:1;transition:background .25s;flex:none}
+.tsw[aria-checked=true]{background:#1d2b4a}
+.tsw .k{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.3,1.4,.5,1);display:grid;place-items:center;font-size:14px}
+.tsw[aria-checked=true] .k{transform:translateX(30px)}
+.tsw .i{opacity:.75;pointer-events:none}
+
 .bklink{margin-top:10px;padding:12px;border-radius:14px;background:rgba(196,242,92,.16);display:grid;gap:8px}.bklink .bkh{font-size:12.5px;opacity:.75}.bklink .bka,.bklink .bks{display:block;text-align:center;padding:12px;border-radius:999px;background:#0f3d2e;color:#fff;font-weight:700;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer;word-break:break-all}.bklink .bks{background:#c4f25c;color:#0f3d2e}
 .wkbk{margin:12px 0;padding:14px;border-radius:18px;background:#c4f25c;color:#0f3d2e;display:grid;gap:10px;box-shadow:0 6px 20px rgba(15,61,46,.15)}.wkbk span{display:block;font-size:13px;margin-top:2px;opacity:.85}.wkbkb{display:flex;gap:10px;align-items:center}.wkbkb button#wkbkgo{flex:1;min-height:44px;border:0;border-radius:999px;background:#0f3d2e;color:#fff;font:inherit;font-weight:700}.wkbkb .link{background:none;border:0;color:#0f3d2e;font:inherit;text-decoration:underline}
 .wkbk[hidden],.bklink[hidden]{display:none}
@@ -215,7 +221,7 @@ td.good,td.bad{font-weight:700}
 <body>
 <header class="top">
  <div class="wrap">
-  <div class="bar1"><h1>Zeynep'in Motivasyon Defteri</h1><span><a class="plink" href="#panelc">Gelişim paneli</a> · <span class="sync" id="sync">Yükleniyor…</span></span></div>
+  <div class="bar1"><h1>Zeynep'in Motivasyon Defteri</h1><span><button type="button" class="tsw" id="tsw" role="switch" aria-checked="false"><span class="i">☀️</span><span class="i">🌙</span><span class="k">☀️</span></button><a class="plink" href="#panelc">Gelişim paneli</a><span class="sync" id="sync">Yükleniyor…</span></span></div>
   <p class="credit">✨ Bu uygulama Zeynep ALSAT için özel olarak üretilmiştir. Tüm hakları saklıdır.</p>
   <div class="hgrid">
    <div>
@@ -337,7 +343,7 @@ td.good,td.bad{font-weight:700}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 17 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 18 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler sizin ya da Claude'un tahminidir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1297,6 +1303,14 @@ $("#bkfile").onchange=ev=>{const f=ev.target.files[0];if(!f)return;f.text().then
 $("#bkpaste").onclick=()=>loadBackup($("#bktx").value);
 
 render();
+
+/* açık/koyu mod */
+(function(){const K="md-tema",R=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");let t=null;try{t=localStorage.getItem(K)}catch(e){}
+ const cur=()=>R.dataset.theme||(mq.matches?"dark":"light");
+ function paint(){const d=cur()==="dark",b=document.getElementById("tsw");if(!b)return;b.setAttribute("aria-checked",d);b.querySelector(".k").textContent=d?"🌙":"☀️";b.setAttribute("aria-label",d?"Koyu mod açık, açık moda geç":"Açık mod açık, koyu moda geç")}
+ if(t==="dark"||t==="light")R.dataset.theme=t;
+ document.getElementById("tsw").onclick=()=>{const n=cur()==="dark"?"light":"dark";R.dataset.theme=n;try{localStorage.setItem(K,n)}catch(e){}paint()};
+ mq.addEventListener&&mq.addEventListener("change",paint);paint()})();
 
 /* başlat */
 (async()=>{useLocal("");setTimeout(checkWk,1200);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
