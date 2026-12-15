@@ -66,6 +66,8 @@ label input,label select{margin-top:6px;color:var(--ink);font-weight:500}
 .bklink{margin-top:10px;padding:12px;border-radius:14px;background:rgba(196,242,92,.16);display:grid;gap:8px}.bklink .bkh{font-size:12.5px;opacity:.75}.bklink .bka,.bklink .bks{display:block;text-align:center;padding:12px;border-radius:999px;background:#0f3d2e;color:#fff;font-weight:700;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer;word-break:break-all}.bklink .bks{background:#c4f25c;color:#0f3d2e}
 .wkbk{margin:12px 0;padding:14px;border-radius:18px;background:#c4f25c;color:#0f3d2e;display:grid;gap:10px;box-shadow:0 6px 20px rgba(15,61,46,.15)}.wkbk span{display:block;font-size:13px;margin-top:2px;opacity:.85}.wkbkb{display:flex;gap:10px;align-items:center}.wkbkb button#wkbkgo{flex:1;min-height:44px;border:0;border-radius:999px;background:#0f3d2e;color:#fff;font:inherit;font-weight:700}.wkbkb .link{background:none;border:0;color:#0f3d2e;font:inherit;text-decoration:underline}
 .wkbk[hidden],.bklink[hidden]{display:none}
+.lockb{margin:12px 0;padding:12px 14px;border-radius:16px;background:var(--accbg);color:var(--acc);font-weight:700;font-size:14px}.lockb[hidden]{display:none}
+body.locked #addc,body.locked #dayc,body.locked #ogrid{opacity:.6}body.locked #list .rm,body.locked #list .ed{display:none}
 .credit{max-width:760px;margin:4px auto 0;padding:8px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:12px;line-height:1.5;color:var(--mute);letter-spacing:.01em}
 .plink{color:var(--hd);background:var(--lime);font-size:14px;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:999px}
 .sync{font-size:13px;opacity:.75}
@@ -238,6 +240,7 @@ td.good,td.bad{font-weight:700}
 </header>
 <main class="wrap">
  <div id="wkbk" class="wkbk" hidden><div><b>🗓️ Haftalık yedek zamanı</b><span id="wkbkt">Son yedeğin üzerinden 7 gün geçti. Tek dokunuşla telefona kaydedin.</span></div><div class="wkbkb"><button type="button" id="wkbkgo">📥 Yedeği indir</button><button type="button" id="wkbkno" class="link">Sonra</button></div></div>
+ <div id="lockb" class="lockb" hidden>🔒 Bu gün kilitli. Son 2 gün (bugün ve dün) dışındaki kayıtlar yalnızca görüntülenebilir.</div>
  <section class="card" id="addc">
   <h2>🔥 Kalori Ekle</h2>
   <form class="row" id="mform" style="margin:0 0 16px">
@@ -342,7 +345,7 @@ td.good,td.bad{font-weight:700}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 20 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 21 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler yaklaşık tahmindir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -995,6 +998,8 @@ const ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
 const today=()=>ds(new Date());
+const locked=d=>!!d&&d<addD(today(),-1);
+const LOCKMSG="🔒 Bu gün kilitli. Yalnızca bugün ve dün değiştirilebilir.";
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
 /* veritabanı */
@@ -1032,7 +1037,7 @@ function maxFor(d){return maint(d)?bmr(d):setv().goal}
 const inflight={};
 const setSync=t=>$("#sync").textContent=t;
 const savedLabel=()=>"Bu telefonda saklanıyor";
-function put(col,id,obj){if(col==="yemek")FC=null;if(obj)data[col][id]=obj;else delete data[col][id];render();persist(col+"/"+id,obj)}
+function put(col,id,obj){if(col==="kayit"||col==="gun"){const d=col==="gun"?id:((data[col][id]||obj||{}).d);if(locked(d)||(obj&&locked(obj.d))){toast(LOCKMSG);render();return}}if(col==="yemek")FC=null;if(obj)data[col][id]=obj;else delete data[col][id];render();persist(col+"/"+id,obj)}
 function persist(key,obj){if(!mode)return;if(inflight[key]){inflight[key].next={obj};return}run(key,obj)}
 async function run(key,obj){inflight[key]={};setSync("Kaydediliyor…");
  try{if(mode==="db"){const r=DB.doc(P+key);await(obj?r.set(obj):r.delete())}else saveLocal()}
@@ -1053,7 +1058,8 @@ function useDb(db,id){DB=db;mode="db";P="data/users/"+id+"/lists/";setSync("Yük
 let tt;function toast(m,undo){$("#tmsg").textContent=m;const b=$("#tbtn");b.hidden=!undo;b.onclick=()=>{undo();$("#toast").hidden=true};$("#toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("#toast").hidden=true,undo?6000:4000)}
 
 /* çizim */
-function render(){renderHead();renderList();renderDay();renderWeek();renderSet();renderRecent();renderPanel();renderHafta()}
+function render(){{const lk=locked(date);document.body.classList.toggle("locked",lk);const b=$("#lockb");if(b)b.hidden=!lk;document.querySelectorAll("#addc input,#addc select,#addc button,#dayc input,#dayc button,#ogrid input").forEach(el=>{el.disabled=lk})}
+ renderHead();renderList();renderDay();renderWeek();renderSet();renderRecent();renderPanel();renderHafta()}
 function renderHead(){const s=setv(),t=dayTotal(date),isT=date===today();
  const dl=pd(date).toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
  $("#dlabel").textContent="🗓️ "+(isT?"Bugün, "+dl:dl);$("#today").hidden=isT;$("#next").disabled=isT;
