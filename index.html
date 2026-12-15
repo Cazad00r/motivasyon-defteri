@@ -331,6 +331,8 @@ td.good,td.bad{font-weight:700}
    <label>Boy (cm)<input id="ph" type="number" inputmode="numeric" min="100" max="250" step="1"></label>
    <label>Aktivite düzeyi<select id="pact"><option value="1.2">Hareketsiz</option><option value="1.375">Az aktif</option><option value="1.55">Orta aktif</option><option value="1.725">Çok aktif</option></select></label>
    <label>Hedef kilo (kg)<input id="ptw" type="number" inputmode="decimal" min="30" max="250" step="0.5"></label>
+   <label>Başlangıç kilosu (kg)<input id="psw" type="number" inputmode="decimal" min="30" max="250" step="0.05"></label>
+   <label>Başlangıç tarihi<input id="psd" type="date"></label>
   </div>
   <p class="hint">Hedef kilonuza ulaştığınız günden itibaren (o günkü kilo ≤ hedef kilo), Günlük Max Kalori Miktarı otomatik olarak o günkü bazal metabolizmanız olur; kilonuz hedefin üstüne çıkarsa yukarıdaki değer geçerli olur. Bazal metabolizma, Mifflin-St Jeor formülüyle her gün o günkü (yoksa son ölçülen) kilonuza göre hesaplanır. Kalori açığı = bazal metabolizma − alınan kalori.</p>
   <p class="hint" style="margin-top:16px">Takip edilen içecek ve sayaçlar:</p>
@@ -348,7 +350,7 @@ td.good,td.bad{font-weight:700}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 26 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 27 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler yaklaşık tahmindir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1033,6 +1035,7 @@ function lastW(d){const x=data.gun[d];if(x&&x.w)return+x.w;for(let i=1;i<=365;i+
 function ageAt(dob,d){const a=pd(dob),b=pd(d);let y=b.getFullYear()-a.getFullYear();if(b.getMonth()<a.getMonth()||(b.getMonth()===a.getMonth()&&b.getDate()<a.getDate()))y--;return y}
 function bmr(d){const p=setv().prof;if(!p||!p.dob||!(p.h>0))return null;const w=lastW(d);if(!w)return null;
  return Math.round(10*w+6.25*p.h-5*ageAt(p.dob,d)+(p.sex==="E"?5:-161))}
+function startW(){const p=setv().prof||{},f=firstW();if(+p.sw>0)return{d:p.sd||(f?f.d:today()),w:+p.sw};return f}
 function firstW(){const ks=Object.keys(data.gun).filter(k=>data.gun[k].w).sort();return ks.length?{d:ks[0],w:+data.gun[ks[0]].w}:null}
 function maint(d){const p=setv().prof||{};const w=lastW(d);return!!(p.tw&&w&&w<=p.tw&&bmr(d))}
 function maxFor(d){return maint(d)?bmr(d):setv().goal}
@@ -1062,12 +1065,12 @@ let tt;function toast(m,undo){$("#tmsg").textContent=m;const b=$("#tbtn");b.hidd
 
 /* çizim */
 let msDone=false,msPend=0;
-function checkMs(){if(msDone||!mode||!(data.ayar&&data.ayar.genel))return;const f=firstW(),cur=lastW(today());if(!f||!cur)return;msDone=true;
+function checkMs(){if(msDone||!mode||!(data.ayar&&data.ayar.genel))return;const f=startW(),cur=lastW(today());if(!f||!cur)return;msDone=true;
  const lost=f.w-cur,m=Math.floor(lost/2+1e-9),seen=+(setv().ms||0);if(m<1||m<=seen)return;
  const fd=pd(f.d).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
  const L=["Her gün attığın küçük adımlar büyük bir fark yarattı.","Kararlılığın gerçekten ilham verici.","Bu tempoyla hedefine her gün biraz daha yaklaşıyorsun.","Kendinle gurur duymayı hak ediyorsun."];
  const tw=+((setv().prof||{}).tw)||0,days=Math.round((pd(today())-pd(f.d))/864e5),pc=lost/f.w*100,gp=tw&&f.w>tw?Math.min(100,lost/(f.w-tw)*100):0;
- $("#mst").innerHTML=`${esc(fd)} tarihinde <b>${fmt1(f.w)} kg</b>'dın, bugün <b>${fmt1(cur)} kg</b>'sın. ${days} günde tam <b>${fmt1(lost)} kg</b> verdin ve <b>${m*2} kg</b> barajını geçtin! 🌸<br><span class="msx">Başlangıca göre %${pc.toLocaleString("tr-TR",{maximumFractionDigits:1})} daha hafifsin. ${L[m%L.length]}</span>`+(gp?`<span class="msg"><span>Hedefe yolculuk · ${fmt1(f.w)} → ${fmt1(tw)} kg</span><span class="msbar"><i style="width:${gp.toFixed(1)}%"></i></span><span>İlerleme: <b>%${Math.round(gp)}</b> · Hedefine <b>${fmt1(Math.max(0,cur-tw))} kg</b> kaldı. Sen bunu başarırsın! 💪</span></span>`:"");
+ $("#mst").innerHTML=`Bu yolculuğa <b>${esc(fd)}</b> tarihinde <b>${fmt1(f.w)} kg</b> ile başladın. Bugün <b>${fmt1(cur)} kg</b>'sın. ${days} günde tam <b>${fmt1(lost)} kg</b> verdin ve <b>${m*2} kg</b> barajını geçtin! 🌸<br><span class="msx">Başlangıca göre %${pc.toLocaleString("tr-TR",{maximumFractionDigits:1})} daha hafifsin. ${L[m%L.length]}</span>`+(gp?`<span class="msg"><span>Hedefe yolculuk · ${fmt1(f.w)} → ${fmt1(tw)} kg</span><span class="msbar"><i style="width:${gp.toFixed(1)}%"></i></span><span>İlerleme: <b>%${Math.round(gp)}</b> · Hedefine <b>${fmt1(Math.max(0,cur-tw))} kg</b> kaldı. Sen bunu başarırsın! 💪</span></span>`:"");
  $("#msb").hidden=false;msPend=m}
 function render(){setTimeout(checkMs,0);{const lk=locked(date);document.body.classList.toggle("locked",lk);const b=$("#lockb");if(b)b.hidden=!lk;document.querySelectorAll("#addc input,#addc select,#addc button,#dayc input,#dayc button,#ogrid input").forEach(el=>{el.disabled=lk})}
  renderHead();renderList();renderDay();renderWeek();renderSet();renderRecent();renderPanel();renderHafta()}
@@ -1125,7 +1128,7 @@ function renderWeek(){const s=setv();if(!wEnd||date>wEnd||date<addD(wEnd,-6))wEn
   return`<button class="wk${d===date?" on":""}" data-d="${d}" aria-label="${lab} günü"><span style="text-align:start">${lab}</span><div class="b"><i class="${t>gs[i]?"ov":""}" style="width:${t/mx*100}%"></i><s style="left:${gs[i]/mx*100}%"></s></div><span>${t?fmt(t):"–"}</span><span class="w">${L&&L.w?fmt1(L.w):"–"}</span></button>`}).join("");
  const fill=tots.filter(t=>t>0);$("#wavg").textContent=fill.length?`Kayıtlı ${fill.length} günün ortalaması ${fmt(fill.reduce((a,b)=>a+b,0)/fill.length)} kcal. Çizgi günlük max kalori miktarını gösterir.`:"Bu hafta için kayıt yok."}
 function renderSet(){const s=setv();const g=$("#goal");if(document.activeElement!==g)g.value=s.goal;
- const p=s.prof||{};for(const[id,k]of[["pdob","dob"],["psex","sex"],["ph","h"],["pact","act"],["ptw","tw"]]){const el=$("#"+id);if(document.activeElement!==el&&p[k]!=null)el.value=String(p[k])}
+ const p=s.prof||{};for(const[id,k]of[["pdob","dob"],["psex","sex"],["ph","h"],["pact","act"],["ptw","tw"],["psw","sw"],["psd","sd"]]){const el=$("#"+id);if(document.activeElement!==el&&p[k]!=null)el.value=String(p[k])}
  $("#tlist").innerHTML=s.trk.map((x,i)=>`<span>${esc(x.n)} (${esc(x.u)})<button data-rt="${i}" aria-label="${esc(x.n)} sayacını kaldır">×</button></span>`).join("")||`<span class="hint">Sayaç yok</span>`}
 function renderRecent(){const seen=new Set(),out=[];
  for(const e of Object.values(data.kayit).sort((a,b)=>(b.t||0)-(a.t||0))){const k=norm(e.n);if(seen.has(k)||!findFood(e.n))continue;seen.add(k);out.push(e.n);if(out.length>=8)break}
@@ -1133,7 +1136,7 @@ function renderRecent(){const seen=new Set(),out=[];
 
 
 /* gelişim paneli */
-let range=30,wpts=[];
+let range=0,wpts=[];
 const sgn=(n,dec)=>(n>0?"+":n<0?"−":"±")+Math.abs(n).toLocaleString("tr-TR",{maximumFractionDigits:dec||0});
 function prevW(d){for(let i=1;i<=120;i++){const x=data.gun[addD(d,-i)];if(x&&x.w)return{w:+x.w,i}}return null}
 function st(d){const L=data.gun[d]||{};const k=dayTotal(d),hk=+L.hk||0;const c=L.c||{};
@@ -1157,16 +1160,17 @@ function renderPanel(){const s=setv(),T=st(date),Y=st(addD(date,-1));const isT=d
  c.push(cd("Spor",spT,"","",T.sp?"good":"neu","Dün: "+spY));
  $("#cmp").innerHTML=c.join("");
  for(const b of document.querySelectorAll("#panelc .rng button"))b.setAttribute("aria-pressed",String(+b.dataset.r===range));
- const fw=firstW(),rg=range||Math.max(7,fw?Math.round((pd(date)-pd(fw.d))/864e5)+1:7),lb=range?`Son ${range} günde`:(fw?pd(fw.d).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})+" tarihinden bu yana":"Tüm kayıtlarda");
+ const fw=startW(),rg=range||Math.max(7,fw?Math.round((pd(date)-pd(fw.d))/864e5)+1:7),lb=range?`Son ${range} günde`:(fw?pd(fw.d).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})+" tarihinden bu yana":"Tüm kayıtlarda");
  const days=[...Array(rg)].map((_,i)=>st(addD(date,i-rg+1)));
  const ws=days.filter(x=>x.w),ks=days.filter(x=>x.k>0);
  const avg=a=>a.length?a.reduce((p,q)=>p+q,0)/a.length:0;
  const wch=ws.length>1?ws[ws.length-1].w-ws[0].w:null;
  const surplus=ks.reduce((p,x)=>p+x.k-maxFor(x.d),0);
  const spN=days.filter(x=>x.sp===true).length;
- $("#psum").textContent=!days.some(x=>x.has)?"Bu dönemde kayıt yok.":
-  (wch!==null?(wch<0?`${lb} ${fmt1(-wch)} kg verdiniz. `:wch>0?`${lb} ${fmt1(wch)} kg aldınız. `:`${lb} kilonuz değişmedi. `):`Kilo değişimi için en az iki ölçüm gerekiyor. `)+
-  (ks.length?(surplus>0?`Kayıtlı günlerde max miktarın toplam ${fmt(surplus)} kcal üstüne çıktınız.`:`Kayıtlı günlerde max miktarın toplam ${fmt(-surplus)} kcal altında kaldınız.`):"");
+ const S0=startW(),cw=lastW(date),sl=S0&&cw?`Başlangıç: ${pd(S0.d).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}, ${fmt1(S0.w)} kg → şimdi ${fmt1(cw)} kg (${sgn(cw-S0.w,2)} kg). `:"";
+ $("#psum").textContent=sl+(!days.some(x=>x.has)?"Bu dönemde kayıt yok.":
+  (!range&&sl?"":wch!==null?(wch<0?`${lb} ${fmt1(-wch)} kg verdiniz. `:wch>0?`${lb} ${fmt1(wch)} kg aldınız. `:`${lb} kilonuz değişmedi. `):`Kilo değişimi için en az iki ölçüm gerekiyor. `)+
+  (ks.length?(surplus>0?`Kayıtlı günlerde max miktarın toplam ${fmt(surplus)} kcal üstüne çıktınız.`:`Kayıtlı günlerde max miktarın toplam ${fmt(-surplus)} kcal altında kaldınız.`):""));
  const dd=days.filter(x=>x.def!=null),tdef=dd.reduce((a,x)=>a+x.def,0),tdef2=dd.reduce((a,x)=>a+x.def+x.hk,0);
  const st2=[...(dd.length?[cd("Toplam kalori açığı",fmt(tdef),"kcal","","","≈ "+fmt1(tdef/7700)+" kg yağa denk"),cd("Toplam açık (harcanan dahil)",fmt(tdef2),"kcal","","","≈ "+fmt1(tdef2/7700)+" kg yağa denk"),cd("Ort. günlük açık",fmt(tdef/dd.length),"kcal","","",dd.length+" gün")]:[]),cd("Ort. alınan",ks.length?fmt(avg(ks.map(x=>x.k))):"–","kcal","","",ks.length+" kayıtlı gün"),
   cd("Ort. harcanan",days.some(x=>x.hk)?fmt(avg(days.filter(x=>x.hk).map(x=>x.hk))):"–","kcal","","",""),
@@ -1182,12 +1186,13 @@ function renderPanel(){const s=setv(),T=st(date),Y=st(addD(date,-1));const isT=d
    return`<tr title="${esc(x.not||"")}"><td>${esc(pd(x.d).toLocaleDateString("tr-TR",{day:"numeric",month:"short",weekday:"short"}))}</td><td>${x.w?esc(fmt1(x.w)):"–"}</td><td class="${dw==null?"":tone(dw,true)}">${dw==null?"–":esc(sgn(dw,2))}</td><td>${x.k?fmt(x.k):"–"}</td><td class="${x.k&&y.k?tone(x.k-y.k,true):""}">${x.k&&y.k?esc(sgn(x.k-y.k)):"–"}</td><td>${x.hk?fmt(x.hk):"–"}</td><td>${x.k||x.hk?fmt(x.net):"–"}</td><td>${x.B?fmt(x.B):"–"}</td><td class="${x.def!=null?(x.def>0?"good":"bad"):""}">${x.def!=null?fmt(x.def):"–"}</td><td class="${x.k?tone(x.k-maxFor(x.d),true):""}">${x.k?esc(sgn(x.k-maxFor(x.d))):"–"}</td>${s.trk.map(t=>`<td>${+x.c[t.n]?esc(fmt2(x.c[t.n])):"–"}</td>`).join("")}<td>${x.sp==null?"–":x.sp?"✓":"✗"}</td></tr>`}).join(""):`<tr><td colspan="${11+s.trk.length}" style="text-align:start">Bu dönemde kayıt yok.</td></tr>`)+"</tbody>"}
 function drawW(){const sv=$("#wchart");if(!sv)return;const W=sv.clientWidth||300,H=200,pl=40,pr=10,pt=12,pb=24;
  const p=wpts.filter(x=>x.w);if(p.length<1){sv.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">Grafik için kilo ölçümü girin</text>`;return}
- let lo=Math.min(...p.map(x=>x.w)),hi=Math.max(...p.map(x=>x.w));if(hi-lo<1){lo-=0.5;hi+=0.5}const n=wpts.length;
+ const S0=startW();let lo=Math.min(...p.map(x=>x.w)),hi=Math.max(...p.map(x=>x.w),S0?S0.w:0);if(hi-lo<1){lo-=1}const n=wpts.length;
  const X=i=>pl+(n<2?0:i/(n-1))*(W-pl-pr),Yv=w=>pt+(hi-w)/(hi-lo)*(H-pt-pb);
  let g="";for(const v of[lo,(lo+hi)/2,hi])g+=`<line x1="${pl}" x2="${W-pr}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="currentColor" opacity=".12"/><text x="${pl-6}" y="${Yv(v)+4}" text-anchor="end">${esc(fmt1(v))}</text>`;
  const step=Math.max(1,Math.ceil(n/6));for(let i=0;i<n;i+=step)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${esc(pd(wpts[i].d).toLocaleDateString("tr-TR",{day:"numeric",month:"short"}))}</text>`;
  g+=`<polyline fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round" points="${p.map(x=>X(x.i)+","+Yv(x.w)).join(" ")}"/>`;
  g+=p.map(x=>`<circle cx="${X(x.i)}" cy="${Yv(x.w)}" r="4" fill="var(--red)"><title>${esc(fmt1(x.w))} kg</title></circle>`).join("");
+ if(S0){const y=Yv(S0.w);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W-pr}" y="${y+14}" text-anchor="end" fill="var(--warn)" style="font-weight:700">Başlangıç ${esc(fmt1(S0.w))} kg</text>`}
  sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.innerHTML=g}
 /* haftalık özet */
 function monday(d){const x=pd(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return ds(x)}
@@ -1288,7 +1293,7 @@ $("#spor").addEventListener("click",ev=>{const b=ev.target.closest("[data-sp]");
 $("#trk").addEventListener("click",ev=>{const b=ev.target.closest("[data-t]");if(!b)return;const t=setv().trk[+b.dataset.t];const L=dayLog(date);const c=Object.assign({},L.c||{});c[t.n]=Math.max(0,Math.round(((+c[t.n]||0)+ +b.dataset.d*stepOf(t.u))*100)/100);putDay({c})});
 const putSet=patch=>{if(!mode)return;put("ayar","genel",Object.assign({},setv(),patch,{id:"genel"}))};
 $("#goal").addEventListener("change",()=>{const v=num($("#goal").value);if(v>=500&&v<=10000)putSet({goal:Math.round(v)});else{toast("Günlük max kalori 500 ile 10.000 arasında olmalı.");renderSet()}});
-for(const id of["pdob","psex","ph","pact","ptw"])$("#"+id).addEventListener("change",()=>{const p={dob:$("#pdob").value||null,sex:$("#psex").value,h:num($("#ph").value)>0?Math.round(num($("#ph").value)):null,act:$("#pact").value,tw:num($("#ptw").value)>0?num($("#ptw").value):null};putSet({prof:p})});
+for(const id of["pdob","psex","ph","pact","ptw","psw","psd"])$("#"+id).addEventListener("change",()=>{const p={dob:$("#pdob").value||null,sex:$("#psex").value,h:num($("#ph").value)>0?Math.round(num($("#ph").value)):null,act:$("#pact").value,tw:num($("#ptw").value)>0?num($("#ptw").value):null,sw:num($("#psw").value)>0?num($("#psw").value):null,sd:$("#psd").value||null};putSet({prof:p})});
 $("#tform").addEventListener("submit",ev=>{ev.preventDefault();const n=$("#tn").value.trim(),u=$("#tu").value.trim()||"adet";if(!n)return;
  const s=setv();if(s.trk.some(x=>norm(x.n)===norm(n))){toast("Bu sayaç zaten var.");return}putSet({trk:[...s.trk,{n,u}]});$("#tn").value=""});
 $("#tlist").addEventListener("click",ev=>{const b=ev.target.closest("[data-rt]");if(!b)return;const s=setv();const old=s.trk;const tr=old.filter((_,i)=>i!==+b.dataset.rt);putSet({trk:tr});toast("Sayaç kaldırıldı (kayıtlı değerler silinmedi)",()=>putSet({trk:old}))});
@@ -1332,7 +1337,7 @@ render();
  mq.addEventListener&&mq.addEventListener("change",paint);paint()})();
 
 /* başlat */
-(async()=>{useLocal("");try{if(!localStorage.getItem("md-ms-sifir-2")){if(data.ayar&&data.ayar.genel&&data.ayar.genel.ms){delete data.ayar.genel.ms;saveLocal()}localStorage.setItem("md-ms-sifir-2","1")}}catch(e){}setTimeout(checkWk,1200);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(async()=>{useLocal("");try{if(!localStorage.getItem("md-ms-sifir-3")){if(data.ayar&&data.ayar.genel&&data.ayar.genel.ms){delete data.ayar.genel.ms;saveLocal()}localStorage.setItem("md-ms-sifir-3","1")}}catch(e){}setTimeout(checkWk,1200);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{});
   let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()})}return;let done=false;
  const fallback=m=>{if(done)return;done=true;useLocal(m)};
