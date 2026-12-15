@@ -274,7 +274,7 @@ td.good,td.bad{font-weight:700}
    <div class="bmrbox" id="bmrbox"></div>
   </div>
   <div id="trk"></div>
-  <div class="trk sp"><div class="n">Spor</div><div class="seg" id="spor" role="group" aria-label="Spor"><button data-sp="1" aria-pressed="false">Yapıldı</button><button data-sp="0" aria-pressed="false">Yapılmadı</button></div></div>
+  <div class="trk sp"><div class="n">Spor 🧘‍♀️</div><div class="seg" id="spor" role="group" aria-label="Spor"><button data-sp="1" aria-pressed="false">Yapıldı</button><button data-sp="0" aria-pressed="false">Yapılmadı</button></div></div>
  </section>
  <section class="card" id="weekc">
   <h2>Son 7 gün</h2>
@@ -330,7 +330,7 @@ td.good,td.bad{font-weight:700}
    <label class="pri" style="display:grid;place-items:center;min-height:44px;border-radius:999px;color:#fff;cursor:pointer;margin:0">Yedekten yükle<input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden></label>
   </div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 6 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 7 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler sizin ya da Claude'un tahminidir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1049,7 +1049,7 @@ function renderHead(){const s=setv(),t=dayTotal(date),isT=date===today();
  $("#ring").style.setProperty("--p",Math.min(100,t/G*100));$("#ring").classList.toggle("over",r<0);
  $("#progi").style.width=Math.min(100,t/G*100)+"%";$("#prog").classList.toggle("over",r<0);
  const L=dayLog(date);
- const B=bmr(date);const TA=B&&(t>0||L.hk)?B-t+(+L.hk||0):null;$("#totdef").innerHTML=TA!=null?`<span>Günlük toplam kalori açığı</span><b>${esc(fmt(TA))} kcal</b><small>(BMR ${esc(fmt(B))} − alınan ${esc(fmt(t))} + harcanan ${esc(fmt(+L.hk||0))})</small>`:"";$("#chips").innerHTML=(L.hk?`<span class="chip">Harcanan <b>${esc(fmt(L.hk))}</b> kcal</span><span class="chip">Net <b>${esc(fmt(t-L.hk))}</b> kcal</span>`:"")+(L.sp!=null?`<span class="chip">Spor <b>${L.sp?"yapıldı":"yapılmadı"}</b></span>`:"")+(L.w?`<span class="chip"><b>${esc(fmt1(L.w))}</b> kg</span>`:"")+s.trk.map(x=>`<span class="chip">${esc(x.n)}${emo(x.n)} <b>${esc(fmt2((L.c||{})[x.n]))}</b> ${esc(x.u)}</span>`).join("");
+ const B=bmr(date);const TA=B&&(t>0||L.hk)?B-t+(+L.hk||0):null;$("#totdef").innerHTML=TA!=null?`<span>Günlük toplam kalori açığı</span><b>${esc(fmt(TA))} kcal</b><small>(BMR ${esc(fmt(B))} − alınan ${esc(fmt(t))} + harcanan ${esc(fmt(+L.hk||0))})</small>`:"";$("#chips").innerHTML=(L.hk?`<span class="chip">Harcanan <b>${esc(fmt(L.hk))}</b> kcal</span><span class="chip">Net <b>${esc(fmt(t-L.hk))}</b> kcal</span>`:"")+(L.sp!=null?`<span class="chip">Spor 🧘‍♀️ <b>${L.sp?"yapıldı":"yapılmadı"}</b></span>`:"")+(L.w?`<span class="chip"><b>${esc(fmt1(L.w))}</b> kg</span>`:"")+s.trk.map(x=>`<span class="chip">${esc(x.n)}${emo(x.n)} <b>${esc(fmt2((L.c||{})[x.n]))}</b> ${esc(x.u)}</span>`).join("");
  const es=dayEntries(date);
  $("#meals").innerHTML=MEALS.map(m=>`<div>${m}<b>${fmt(es.filter(e=>e.m===m).reduce((a,e)=>a+(+e.k||0),0))}</b></div>`).join("");
  $("#listh").textContent=isT?"Bugün yenenler":"Bu gün yenenler"}
