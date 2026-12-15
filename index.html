@@ -66,7 +66,7 @@ label input,label select{margin-top:6px;color:var(--ink);font-weight:500}
 .bklink{margin-top:10px;padding:12px;border-radius:14px;background:rgba(196,242,92,.16);display:grid;gap:8px}.bklink .bkh{font-size:12.5px;opacity:.75}.bklink .bka,.bklink .bks{display:block;text-align:center;padding:12px;border-radius:999px;background:#0f3d2e;color:#fff;font-weight:700;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer;word-break:break-all}.bklink .bks{background:#c4f25c;color:#0f3d2e}
 .wkbk{margin:12px 0;padding:14px;border-radius:18px;background:#c4f25c;color:#0f3d2e;display:grid;gap:10px;box-shadow:0 6px 20px rgba(15,61,46,.15)}.wkbk span{display:block;font-size:13px;margin-top:2px;opacity:.85}.wkbkb{display:flex;gap:10px;align-items:center}.wkbkb button#wkbkgo{flex:1;min-height:44px;border:0;border-radius:999px;background:#0f3d2e;color:#fff;font:inherit;font-weight:700}.wkbkb .link{background:none;border:0;color:#0f3d2e;font:inherit;text-decoration:underline}
 .wkbk[hidden],.bklink[hidden]{display:none}
-.credit{margin:2px 0 6px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.6);letter-spacing:.01em}
+.credit{max-width:760px;margin:4px auto 0;padding:8px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:12px;line-height:1.5;color:var(--mute);letter-spacing:.01em}
 .plink{color:var(--hd);background:var(--lime);font-size:14px;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:999px}
 .sync{font-size:13px;opacity:.75}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px}
@@ -222,7 +222,6 @@ td.good,td.bad{font-weight:700}
 <header class="top">
  <div class="wrap">
   <div class="bar1"><h1>Zeynep'in Motivasyon Defteri</h1><span><button type="button" class="tsw" id="tsw" role="switch" aria-checked="false"><span class="i">☀️</span><span class="i">🌙</span><span class="k">☀️</span></button><a class="plink" href="#panelc">Gelişim paneli</a><span class="sync" id="sync">Yükleniyor…</span></span></div>
-  <p class="credit">✨ Bu uygulama Zeynep ALSAT için özel olarak üretilmiştir. Tüm hakları saklıdır.</p>
   <div class="hgrid">
    <div>
     <div class="datenav"><button class="nav" id="prev" aria-label="Önceki gün">‹</button><div><b id="dlabel"></b><button class="link" id="today" hidden>Bugüne dön</button></div><button class="nav" id="next" aria-label="Sonraki gün">›</button></div>
@@ -343,10 +342,11 @@ td.good,td.bad{font-weight:700}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 18 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 19 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler sizin ya da Claude'un tahminidir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
+<footer class="credit">✨ Bu uygulama Zeynep ALSAT için özel olarak üretilmiştir. Tüm hakları saklıdır.</footer>
 <div id="toast" hidden role="status"><span id="tmsg"></span><button id="tbtn" hidden>Geri al</button></div>
 <script>
 {
