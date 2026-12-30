@@ -70,11 +70,26 @@ label input,label select{margin-top:6px;color:var(--ink);font-weight:500}
 .msb .msx2{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(15,61,46,.12);color:#0f3d2e;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}.msh{padding-right:40px}@keyframes msin{from{transform:scale(.9);opacity:0}}
 .lockb{margin:12px 0;padding:12px 14px;border-radius:16px;background:var(--accbg);color:var(--acc);font-weight:700;font-size:14px}.lockb[hidden]{display:none}
 body.locked #addc,body.locked #dayc,body.locked #ogrid{opacity:.6}body.locked #list .rm,body.locked #list .ed{display:none}
+
+/* telefon görünümü (iPhone 18 Pro Max, 440×956) */
+.pvbtn{width:36px;height:32px;border-radius:999px;border:0;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);font-size:16px;cursor:pointer;display:none;place-items:center;padding:0;flex:none}
+@media(min-width:760px){.pvbtn{display:inline-grid}}
+html.phone .pvbtn{display:inline-grid;background:#c4f25c}
+html.phone body{display:flex;flex-direction:column;align-items:center;padding:24px 12px;box-sizing:border-box;min-height:100vh;background:light-dark(#dfe6df,#050806)}
+.pdev{position:relative;width:440px;height:956px;padding:13px;border-radius:68px;background:linear-gradient(145deg,#3a3d42,#121316 40%,#2a2c30);box-shadow:0 0 0 2px #5b5f66,0 30px 80px rgba(0,0,0,.35);transform:scale(var(--ps,1));transform-origin:top center;margin-bottom:calc((var(--ps,1) - 1)*956px + 12px);box-sizing:content-box;flex:none}
+.pdev::before{content:"";position:absolute;top:24px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:999px;background:#000;z-index:2000;pointer-events:none}
+.pscr{width:440px;height:956px;border-radius:56px;overflow-y:auto;overflow-x:hidden;background:var(--bg);scrollbar-width:none;position:relative}
+.pscr::-webkit-scrollbar{display:none}
+html.phone header.top{padding-top:58px}
+html.phone .msb{top:68px;left:24px;right:24px}
+.pcap{font-size:13px;color:var(--mute);text-align:center}
+html.phone .meals{grid-template-columns:repeat(2,minmax(0,1fr))}html.phone .wk{grid-template-columns:52px minmax(0,1fr) 54px 46px;font-size:12px;padding:4px 4px}html.phone .card{padding:16px;border-radius:20px}html.phone .cards{grid-template-columns:repeat(2,minmax(0,1fr))}html.phone .cd .v{font-size:22px}html.phone .cd{padding:12px}
+html.phone #mform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}html.phone #mform button{grid-column:1/-1}html.phone .ring{width:136px}html.phone .big{font-size:34px}html.phone .top{border-radius:0 0 22px 22px}
 .credit{max-width:760px;margin:4px auto 0;padding:8px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:12px;line-height:1.5;color:var(--mute);letter-spacing:.01em}
 .plink{color:var(--hd);background:var(--lime);font-size:14px;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:999px}
 .sync{font-size:13px;opacity:.75}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px}
-@media(min-width:760px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+@media(min-width:760px){html:not(.phone) .hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
 .datenav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;background:rgba(255,255,255,.07);border-radius:999px;padding:4px}
 .datenav>div{text-align:center;line-height:1.2}
 .datenav b{display:block;font-size:16px;font-weight:700}
@@ -100,7 +115,7 @@ body.locked #addc,body.locked #dayc,body.locked #ogrid{opacity:.6}body.locked #l
 .meals b{display:block;font-size:19px;font-weight:700;margin-top:2px}
 /* içerik */
 main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-top:20px!important;padding-bottom:48px!important}
-@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.full{grid-column:1/-1}}
+@media(min-width:900px){html:not(.phone) main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}html:not(.phone) .full{grid-column:1/-1}}
 .card{background:var(--card);border-radius:24px;padding:20px;box-shadow:var(--sh2)}
 .combo{position:relative;margin-top:6px}
 #sug{list-style:none;margin:6px 0 0;padding:6px;border-radius:18px;background:var(--card);position:absolute;left:0;right:0;z-index:5;max-height:340px;overflow:auto;box-shadow:0 16px 40px rgba(10,30,20,.18),0 0 0 1px var(--line)}
@@ -225,7 +240,7 @@ td.good,td.bad{font-weight:700}
 <body>
 <header class="top">
  <div class="wrap">
-  <div class="bar1"><h1>Zeynep'in Motivasyon Defteri</h1><span><button type="button" class="tsw" id="tsw" role="switch" aria-checked="false"><span class="i">☀️</span><span class="i">🌙</span><span class="k">☀️</span></button><a class="plink" href="#panelc">Gelişim paneli</a><span class="sync" id="sync">Yükleniyor…</span></span></div>
+  <div class="bar1"><h1>Zeynep'in Motivasyon Defteri</h1><span><button type="button" class="pvbtn" id="pvbtn" aria-pressed="false" title="iPhone 18 Pro Max görünümü" aria-label="iPhone 18 Pro Max görünümü">📱</button><button type="button" class="tsw" id="tsw" role="switch" aria-checked="false"><span class="i">☀️</span><span class="i">🌙</span><span class="k">☀️</span></button><a class="plink" href="#panelc">Gelişim paneli</a><span class="sync" id="sync">Yükleniyor…</span></span></div>
   <div class="hgrid">
    <div>
     <div class="datenav"><button class="nav" id="prev" aria-label="Önceki gün">‹</button><div><b id="dlabel"></b><button class="link" id="today" hidden>Bugüne dön</button></div><button class="nav" id="next" aria-label="Sonraki gün">›</button></div>
@@ -351,7 +366,7 @@ td.good,td.bad{font-weight:700}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 29 · 15 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 30 · 15 Aralık</p>
 <p class="fine" style="margin-top:14px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler yaklaşık tahmindir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </main>
@@ -1350,6 +1365,19 @@ $("#bkfile").onchange=ev=>{const f=ev.target.files[0];if(!f)return;f.text().then
 $("#bkpaste").onclick=()=>loadBackup($("#bktx").value);
 
 render();
+
+/* telefon görünümü */
+(function(){const K="md-telefon",R=document.documentElement,b=document.getElementById("pvbtn");let dev=null;
+ function fit(){if(!dev)return;const s=Math.min(1,(innerHeight-70)/982,(innerWidth-24)/466);dev.style.setProperty("--ps",s.toFixed(3))}
+ function on(){if(dev)return;dev=document.createElement("div");dev.className="pdev";const sc=document.createElement("div");sc.className="pscr";
+  for(const n of[...document.body.childNodes])if(n.nodeName!=="SCRIPT")sc.appendChild(n);dev.appendChild(sc);
+  const cap=document.createElement("p");cap.className="pcap";cap.textContent="iPhone 18 Pro Max görünümü · 440 × 956";
+  document.body.prepend(cap);document.body.prepend(dev);R.classList.add("phone");fit();
+  b.setAttribute("aria-pressed","true");b.title="Normal görünüme dön";dispatchEvent(new Event("resize"))}
+ function off(){if(!dev)return;const sc=dev.firstChild;for(const n of[...sc.childNodes])document.body.insertBefore(n,dev);dev.remove();document.querySelector(".pcap")?.remove();dev=null;R.classList.remove("phone");
+  b.setAttribute("aria-pressed","false");b.title="iPhone 18 Pro Max görünümü";dispatchEvent(new Event("resize"))}
+ b.onclick=()=>{if(dev){off();try{localStorage.setItem(K,"0")}catch(e){}}else{on();try{localStorage.setItem(K,"1")}catch(e){}}};
+ addEventListener("resize",fit);let v=null;try{v=localStorage.getItem(K)}catch(e){}if(v==="1"&&innerWidth>=760)on()})();
 
 /* açık/koyu mod */
 (function(){const K="md-tema",R=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");let t=null;try{t=localStorage.getItem(K)}catch(e){}
