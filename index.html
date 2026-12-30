@@ -295,6 +295,8 @@ html.phone #toast{bottom:122px}html.phone .sheet>section{border-radius:32px 32px
 @media(prefers-reduced-transparency:reduce){.card,.datenav,.nav,.sheet>section{background:light-dark(#F7FAF4,#1A2923);-webkit-backdrop-filter:none;backdrop-filter:none}.cd,.box,.olc{background:light-dark(#EDF3E9,#22342D)}}
 .sl{grid-template-columns:1fr .86fr .92fr 1.12fr;gap:5px}.sl>span{padding-inline:8px 4px;letter-spacing:-.01em}
 @media(max-width:379px){.sl{gap:4px}.sl>span{padding-inline:6px 2px;letter-spacing:-.03em}.sl i{width:7px;height:7px;margin-right:3px}}
+.cola{display:contents}#p-ana>.cola>section,#setc{order:var(--o)}
+@media(min-width:900px){html:not(.phone) .cola{display:grid}html:not(.phone) #p-ana>.cola>section{order:0}}
 .bklink{margin-top:12px;padding:14px;border-radius:12px;background:var(--tint);display:grid;gap:10px}.bkh{font-size:13.5px;color:var(--mute);word-break:break-all}.bka,.bks{display:grid;place-items:center;min-height:48px;border-radius:10px;background:var(--pri);color:var(--onp);font-weight:700;text-decoration:none;text-align:center}.bks{background:none;color:var(--ink);border:1.5px solid var(--line2)}
 .wkbk{margin-bottom:16px;padding:14px 16px;border-radius:14px;background:var(--sand);color:var(--onsand);display:grid;gap:10px}.wkbk span{display:block;font-size:14px;margin-top:2px}.wkbkb{display:flex;gap:10px}#wkbkgo{flex:1;background:var(--perb);color:#fff}
 textarea{padding:12px 14px;min-height:96px}
@@ -314,16 +316,9 @@ textarea{padding:12px 14px;min-height:96px}
   <div class="datenav" style="margin-top:0"><button class="rnd" id="prev" aria-label="Önceki gün"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><div><b id="dlabel"></b><button class="link" id="today" hidden>Bugüne dön</button></div><button class="rnd" id="next" aria-label="Sonraki gün"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button></div>
   <div id="lockb" class="lockb" style="margin-top:12px" hidden>Bu gün kilitli. Bugün ve dün dışındaki kayıtlar yalnızca görüntülenebilir.</div>
  </div>
- <div class="col">
-  <section class="hero" id="ozet"><svg class="sp" width="150" height="170" viewBox="0 0 150 170" aria-hidden="true"><path d="M120 170C110 120 100 70 78 14" stroke="#7FA08A" stroke-width="3" fill="none"/><g transform="translate(112 136) rotate(-68) scale(1)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(116 140) rotate(48) scale(1)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#5E8570"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(106 104) rotate(-66) scale(0.95)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(109 106) rotate(46) scale(0.95)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#5E8570"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(96 72) rotate(-64) scale(0.85)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(99 74) rotate(42) scale(0.85)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#5E8570"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(86 42) rotate(-60) scale(0.7)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(88 42) rotate(36) scale(0.7)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#5E8570"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(78 18) rotate(-14) scale(0.65)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g></svg><p id="hl1"></p><div class="hv" id="hv"></div><p id="goalline"></p><div class="strip" id="strip" aria-hidden="true"></div><div class="sl" id="meals"></div></section>
-  <section class="card"><h2>Günün hesabı</h2><div class="led" id="led"></div><p class="hint" id="kgleft"></p></section>
- </div>
- <section class="card" id="listc">
-  <h2 id="listh">Bugün yenenler</h2>
-  <div id="list"></div>
-  <button type="button" class="pri wide" id="openadd" style="margin-top:12px"><svg class="i" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Kalori ekle</button>
- </section>
- <section class="card" id="dayc">
+ <div class="col cola">
+  <section class="hero" id="ozet" style="--o:1"><svg class="sp" width="150" height="170" viewBox="0 0 150 170" aria-hidden="true"><path d="M120 170C110 120 100 70 78 14" stroke="#7FA08A" stroke-width="3" fill="none"/><g transform="translate(112 136) rotate(-68) scale(1)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(116 140) rotate(48) scale(1)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#5E8570"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(106 104) rotate(-66) scale(0.95)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(109 106) rotate(46) scale(0.95)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#5E8570"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(96 72) rotate(-64) scale(0.85)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(99 74) rotate(42) scale(0.85)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#5E8570"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(86 42) rotate(-60) scale(0.7)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(88 42) rotate(36) scale(0.7)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#5E8570"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(78 18) rotate(-14) scale(0.65)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g></svg><p id="hl1"></p><div class="hv" id="hv"></div><p id="goalline"></p><div class="strip" id="strip" aria-hidden="true"></div><div class="sl" id="meals"></div></section>
+ <section class="card" id="dayc" style="--o:4">
   <h2>Günlük ölçümler</h2>
   <div id="lines">
    <div class="trk"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.500 9.500a4.500 4.500 0 0 1 7 0l-2 2.500h-3z"/></svg><label class="n" for="kg" style="color:inherit;font-size:16px">Kilo<small>kg</small></label><button class="pm" data-kg="-0.1" aria-label="Kilo azalt"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><input id="kg" type="number" inputmode="decimal" min="0" step="0.05" placeholder="kg"><button class="pm" data-kg="0.1" aria-label="Kilo artır"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="khint" id="kgdiff"></div></div>
@@ -331,22 +326,18 @@ textarea{padding:12px 14px;min-height:96px}
   <div id="trk"></div>
   <div class="trk"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c.5 3.500 5.500 5.500 5.500 10.500a5.500 5.500 0 0 1-11 0c0-2.500 1.500-3.800 2.300-5.500 1 .8 1.700 1.500 1.900 2.500C12 9 12.300 6 12 3.500z"/></svg><label class="n" for="hk" style="color:inherit;font-size:16px">Harcanan kalori<small id="net">kcal</small></label><input id="hk" type="number" inputmode="numeric" min="0" step="1" placeholder="kcal"></div>
   <div class="trk" style="flex-wrap:wrap"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 8.500v5M12 9.500c-2 1-4 2.500-6 4.500M12 9.500c2 1 4 2.500 6 4.500M12 13.500c-3 .5-6 2.500-7.500 5.500h15c-1.500-3-4.500-5-7.500-5.500z"/></svg><div class="n" style="min-width:60px">Spor</div><div class="seg" id="spor" role="group" aria-label="Spor"><button data-sp="1" aria-pressed="false">Yapıldı</button><button data-sp="0" aria-pressed="false">Yapılmadı</button></div></div>
- </section>
- <section class="card" id="weekc">
-  <h2>Son 7 gün</h2>
-  <div class="wk whead" aria-hidden="true"><span style="text-align:start">Gün</span><span style="text-align:start">Kalori / max</span><span>kcal</span><span>kg</span></div>
-  <div class="week" id="week"></div>
-  <p class="hint" id="wavg"></p>
   <details class="olc" id="olc"><summary>Vücut ölçüleri (cm) <span id="olcs"></span></summary><div class="ogrid" id="ogrid"></div><p class="hint">Bir ölçü, siz yenisini girene kadar sonraki günlerde de geçerli sayılır (soluk yazılır). Yeni ölçü girdiğiniz gün kaydedilir; önceki ölçüler kendi günlerinde kalır.</p></details>
  </section>
- <section class="card full" id="haftac">
-  <h2>Haftalık özet</h2>
-  <p class="hint" id="hfh" style="margin:-8px 0 12px"></p>
-  <div class="cards" id="hfc"></div>
-  <h3 class="sub">Geçmiş haftalar</h3>
-  <div class="scroll"><table id="hft"></table></div>
+ </div>
+ <div class="col cola">
+ <section class="card" id="listc" style="--o:3">
+  <h2 id="listh">Bugün yenenler</h2>
+  <div id="list"></div>
+  <button type="button" class="pri wide" id="openadd" style="margin-top:12px"><svg class="i" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Kalori ekle</button>
  </section>
- <section class="card full" id="setc">
+  <section class="card" style="--o:2"><h2>Günün hesabı</h2><div class="led" id="led"></div><p class="hint" id="kgleft"></p></section>
+ </div>
+ <section class="card full" id="setc" style="--o:5">
   <h2>Ayarlar</h2>
   <div class="row">
    <label>Günlük Max Kalori Miktarı (kcal)<input id="goal" type="number" inputmode="numeric" min="500" step="50"></label>
@@ -377,7 +368,7 @@ textarea{padding:12px 14px;min-height:96px}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 33, 30 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 34, 30 Aralık</p>
   <p class="fine" style="margin-top:16px">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler yaklaşık tahmindir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
  </section>
 </div>
@@ -389,6 +380,19 @@ textarea{padding:12px 14px;min-height:96px}
   <div class="rng" role="group" aria-label="Dönem"><button data-r="7">7 gün</button><button data-r="30">30 gün</button><button data-r="90">90 gün</button><button data-r="0">Tümü</button></div>
   <h3 class="sub">Seçilen dönemin özeti</h3>
   <div class="cards" id="pstat"></div>
+ </section>
+ <section class="card full" id="weekc">
+  <h2>Son 7 gün</h2>
+  <div class="wk whead" aria-hidden="true"><span style="text-align:start">Gün</span><span style="text-align:start">Kalori / max</span><span>kcal</span><span>kg</span></div>
+  <div class="week" id="week"></div>
+  <p class="hint" id="wavg"></p>
+ </section>
+ <section class="card full" id="haftac">
+  <h2>Haftalık özet</h2>
+  <p class="hint" id="hfh" style="margin:-8px 0 12px"></p>
+  <div class="cards" id="hfc"></div>
+  <h3 class="sub">Geçmiş haftalar</h3>
+  <div class="scroll"><table id="hft"></table></div>
  </section>
  <section class="card full">
   <h2>Önceki günle karşılaştırma</h2>
