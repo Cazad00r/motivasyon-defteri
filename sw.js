@@ -1,10 +1,12 @@
-const C="md-v42";
-const CORE=["./","index.html","manifest.json","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;
- const u=new URL(r.url);
- if(u.origin===location.origin){ // önce ağ, yoksa önbellek: güncellemeler gelir, internetsiz de açılır
-  e.respondWith(fetch(r,{cache:"no-store"}).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r.url.split("?")[0],cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match("index.html"))));return}
- if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){ // yazı tipleri: önbellekten
-  e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res})))}});
+const V="43",C="md-v"+V;
+const FONT=["fonts/manrope-lat.woff2","fonts/manrope-ext.woff2","fonts/dmserif-lat.woff2","fonts/dmserif-ext.woff2","fonts/dmserif-i-lat.woff2","fonts/dmserif-i-ext.woff2"];
+const CORE=["index.html","manifest.json","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png",...FONT];
+const al=u=>fetch(new Request(u+"?s="+V,{cache:"reload"})).then(r=>{if(!r.ok)throw new Error(u);return r});
+self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>al(u).then(r=>c.put(u,r))))).then(()=>self.skipWaiting()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("md-v")&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+/* Uygulama hemen telefondaki kopyadan açılır, ağ beklenmez; sayfanın yenisi arkada indirilip bir sonraki açılışa hazırlanır */
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);if(u.origin!==location.origin)return;
+ const sayfa=r.mode==="navigate",ad=sayfa?"index.html":u.href.split(/[?#]/)[0];
+ e.respondWith(caches.open(C).then(c=>c.match(ad,{ignoreSearch:true}).then(m=>{
+  const ag=()=>fetch(sayfa?new Request("index.html",{cache:"no-store"}):r).then(res=>{if(res.ok&&(sayfa||m))return c.put(ad,res.clone()).then(()=>res);return res});
+  if(!m)return ag();if(sayfa)e.waitUntil(ag().catch(()=>{}));return m})))});
