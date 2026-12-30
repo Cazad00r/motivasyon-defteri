@@ -175,13 +175,6 @@ td.good,td.bad{font-weight:700}
 .tlist span{background:var(--tint);border-radius:10px;padding-left:14px;display:inline-flex;align-items:center;font-weight:600;font-size:15px}
 .tlist button{background:none;padding:0 12px;color:var(--mute)}
 /* döngü */
-.cw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.cw button{min-height:80px;padding:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13.5px;font-weight:600;color:var(--mute);gap:3px;background:none}
-.cw b{font:400 24px/1 var(--disp);color:var(--ink)}.cw i{width:8px;height:8px;border-radius:50%;box-sizing:border-box}
-.cw .td{box-shadow:inset 0 0 0 1px var(--line2)}
-.cw [aria-pressed=true]{background:var(--hero);color:#CBDCCB}.cw [aria-pressed=true] b{color:#fff}
-.regl{background:#C9684A}.pregl{border:2px solid #C9684A}.fert{background:#DDAE7C}.ov{background:#E9C9A8;border:2px solid #A4492C}
-.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mute);margin-top:12px}.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-sizing:border-box}
 .phs{overflow:visible;background:none;height:12px;border-radius:0}.phs div{border-radius:3px}.phs b{position:absolute;top:-5px;width:4px;height:22px;border-radius:3px;background:#fff;box-shadow:0 0 0 3px var(--hero)}
 .phl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:#CBDCCB;margin-top:12px;position:relative}.phl i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
 .sand{background:var(--sand);color:var(--onsand);border:0}.sand h2{margin-bottom:12px;font-size:23px}.sand .hint{color:inherit}
@@ -209,7 +202,7 @@ html.phone .nav{left:13px;right:13px;bottom:13px;border-radius:0 0 56px 56px;pad
 html.phone .sheet{inset:13px;border-radius:56px;overflow:hidden}html.phone #toast{left:30px;right:30px;bottom:118px}
 .pcap{font-size:13px;color:var(--mute);text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-body::before{content:"";position:fixed;z-index:40;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--hero)}
+body::before{content:"";position:fixed;z-index:40;top:0;left:0;right:0;height:calc(env(safe-area-inset-top)*1.3);background:var(--fade);pointer-events:none}
 /* ==== cam görünüm ==== */
 :root{--mute:light-dark(#435A4F,#B4C7BA);
 --g:light-dark(rgba(255,255,255,.52),rgba(214,240,224,.085));--g2:light-dark(rgba(255,255,255,.5),rgba(220,245,230,.075));--g3:light-dark(rgba(255,255,255,.78),rgba(220,245,230,.15));
@@ -270,8 +263,12 @@ th,td{border-bottom:1px solid var(--line)}
 .wk .b{border-radius:99px}.wk .b i,.bar i,.msbar i,.hist .bar i{border-radius:99px}.wk .b i{background:var(--prig)}.wk .b i.ov{background:var(--perg)}.msbar,.hist .bar{border-radius:99px}
 .tlist span{border-radius:99px;box-shadow:var(--gbtn)}
 /* döngü */
-.cw button{border-radius:20px;background:var(--g2);box-shadow:var(--gbtn)}.cw .td{box-shadow:inset 0 0 0 2px var(--per)}
-.cw [aria-pressed=true]{background:linear-gradient(160deg,#3F715B,#1E3C30);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 18px rgba(24,50,40,.3)}.cw [aria-pressed=true],.cw [aria-pressed=true] b{color:#fff}
+.cw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 0;text-align:center}.cw span{font-size:13px;font-weight:700;color:var(--mute);padding:4px 0}
+.cw button{position:relative;height:50px;min-height:0;padding:0;border-radius:0;background:none;box-shadow:none;display:grid;place-items:center;align-content:center;gap:1px;color:var(--ink)}.cw b{font-size:16.5px;line-height:1.15;font-weight:700}.cw .bs{border-top-left-radius:18px;border-bottom-left-radius:18px}.cw .sn{border-top-right-radius:18px;border-bottom-right-radius:18px}
+.cw .regl,.cev .regl{background:linear-gradient(180deg,#BC5C3E,#9C4427);color:#fff}.cw .pregl,.cev .pregl{background:repeating-linear-gradient(135deg,light-dark(#F0C3B1,#7A3F2B) 0 5px,light-dark(#F8DDD1,#5F3020) 5px 10px);color:light-dark(#6E2A14,#FFE3D8)}
+.cw .fert,.cw .ov,.cev .fert{background:light-dark(#F1D3A8,#6A4E2C);color:light-dark(#47290F,#FBE8CC)}.cw u,.cev u{display:block;width:10px;height:10px;border-radius:50%;background:light-dark(#A4492C,#FFC49C);box-shadow:0 0 0 2px light-dark(#fff,#2A1A10)}
+.cw .td b::after{content:"";display:block;width:18px;height:3px;border-radius:9px;background:currentColor;margin:1px auto 0}.cw [aria-pressed=true]::after{content:"";position:absolute;inset:-2px 1px;border-radius:18px;border:2.5px solid var(--ink)}
+.cev{display:grid;gap:2px;margin-top:14px;border-top:1px solid var(--line);padding-top:8px}.cev div{display:flex;align-items:center;gap:10px;min-height:34px;font-size:15px}.cev i{width:22px;height:16px;border-radius:6px;display:grid;place-items:center;flex:none}.cev span{color:var(--mute)}.cev b{margin-left:auto;text-align:right;white-space:nowrap}
 .sand{background:linear-gradient(150deg,light-dark(rgba(255,226,196,.82),rgba(150,96,62,.4)),light-dark(rgba(236,196,156,.66),rgba(110,66,42,.36)));color:var(--onsand)}
 .lockb,.wkbk{background:light-dark(rgba(245,212,178,.75),rgba(120,76,50,.5));border-radius:20px;box-shadow:var(--gbtn)}
 .hist+.hist{border-top:1px solid var(--line)}
@@ -305,6 +302,10 @@ html.phone #toast{bottom:122px}html.phone .sheet>section{border-radius:32px 32px
 .syp{margin:14px 0 0;color:var(--mute);font-size:15px;max-width:72ch}.syp b{color:var(--ink)}h2+.syp{margin-top:-4px}
 .syu{margin-top:16px;padding:14px 16px;border-radius:20px;background:light-dark(rgba(245,212,178,.85),rgba(120,76,50,.6));color:var(--onsand);box-shadow:var(--gbtn)}.syu p{margin:4px 0 0;font-size:15px}
 @media(max-width:400px){.sy{gap:14px}.sy svg{width:112px;height:112px}}
+
+/* saat ve pil şeridi: sayfayla tek parça */
+:root{--fade:linear-gradient(180deg,light-dark(rgba(35,66,54,.9),rgba(9,18,14,.94)) 0,light-dark(rgba(35,66,54,.74),rgba(9,18,14,.8)) 48%,light-dark(rgba(35,66,54,.3),rgba(9,18,14,.36)) 78%,transparent)}
+html.phone body::before{display:none}.psb{position:absolute;z-index:1500;top:13px;left:13px;right:13px;height:78px;border-radius:56px 56px 0 0;background:var(--fade);pointer-events:none;color:#fff;display:flex;justify-content:space-between;padding:17px 34px 0 54px;font-size:17px;font-weight:700;line-height:24px}.psb svg{height:14px;width:auto;margin-top:5px}
 .bklink{margin-top:12px;padding:14px;border-radius:12px;background:var(--tint);display:grid;gap:10px}.bkh{font-size:13.5px;color:var(--mute);word-break:break-all}.bka,.bks{display:grid;place-items:center;min-height:48px;border-radius:10px;background:var(--pri);color:var(--onp);font-weight:700;text-decoration:none;text-align:center}.bks{background:none;color:var(--ink);border:1.5px solid var(--line2)}
 .wkbk{margin-bottom:16px;padding:14px 16px;border-radius:14px;background:var(--sand);color:var(--onsand);display:grid;gap:10px}.wkbk span{display:block;font-size:14px;margin-top:2px}.wkbkb{display:flex;gap:10px}#wkbkgo{flex:1;background:var(--perb);color:#fff}
 textarea{padding:12px 14px;min-height:96px}
@@ -326,7 +327,14 @@ textarea{padding:12px 14px;min-height:96px}
  </div>
  <div class="col cola">
   <section class="hero" id="ozet" style="--o:1"><svg class="sp" width="150" height="170" viewBox="0 0 150 170" aria-hidden="true"><path d="M120 170C110 120 100 70 78 14" stroke="#7FA08A" stroke-width="3" fill="none"/><g transform="translate(112 136) rotate(-68) scale(1)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(116 140) rotate(48) scale(1)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#5E8570"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(106 104) rotate(-66) scale(0.95)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(109 106) rotate(46) scale(0.95)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#5E8570"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(96 72) rotate(-64) scale(0.85)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(99 74) rotate(42) scale(0.85)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#5E8570"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(86 42) rotate(-60) scale(0.7)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(88 42) rotate(36) scale(0.7)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#5E8570"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g><g transform="translate(78 18) rotate(-14) scale(0.65)"><path d="M0 0C-15-14-13-38 0-52 13-38 15-14 0 0z" fill="#4B7260"/><path d="M0 0V-42" stroke="#86A892" stroke-width="1.300"/></g></svg><p id="hl1"></p><div class="hv" id="hv"></div><p id="goalline"></p><div class="strip" id="strip" aria-hidden="true"></div><div class="sl" id="meals"></div></section>
- <section class="card" id="dayc" style="--o:4">
+ <section class="card" id="listc" style="--o:4">
+  <h2 id="listh">Bugün yenenler</h2>
+  <div id="list"></div>
+  <button type="button" class="pri wide" id="openadd" style="margin-top:12px"><svg class="i" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Kalori ekle</button>
+ </section>
+ </div>
+ <div class="col cola">
+ <section class="card" id="dayc" style="--o:3">
   <h2>Günlük ölçümler</h2>
   <div id="lines">
    <div class="trk"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.500 9.500a4.500 4.500 0 0 1 7 0l-2 2.500h-3z"/></svg><label class="n" for="kg" style="color:inherit;font-size:16px">Kilo<small>kg</small></label><button class="pm" data-kg="-0.1" aria-label="Kilo azalt"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><input id="kg" type="number" inputmode="decimal" min="0" step="0.05" placeholder="kg"><button class="pm" data-kg="0.1" aria-label="Kilo artır"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="khint" id="kgdiff"></div></div>
@@ -335,13 +343,6 @@ textarea{padding:12px 14px;min-height:96px}
   <div class="trk"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c.5 3.500 5.500 5.500 5.500 10.500a5.500 5.500 0 0 1-11 0c0-2.500 1.500-3.800 2.300-5.500 1 .8 1.700 1.500 1.900 2.500C12 9 12.300 6 12 3.500z"/></svg><label class="n" for="hk" style="color:inherit;font-size:16px">Harcanan kalori<small id="net">kcal</small></label><input id="hk" type="number" inputmode="numeric" min="0" step="1" placeholder="kcal"></div>
   <div class="trk" style="flex-wrap:wrap"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 8.500v5M12 9.500c-2 1-4 2.500-6 4.500M12 9.500c2 1 4 2.500 6 4.500M12 13.500c-3 .5-6 2.500-7.500 5.500h15c-1.500-3-4.500-5-7.500-5.500z"/></svg><div class="n" style="min-width:60px">Spor</div><div class="seg" id="spor" role="group" aria-label="Spor"><button data-sp="1" aria-pressed="false">Yapıldı</button><button data-sp="0" aria-pressed="false">Yapılmadı</button></div></div>
   <details class="olc" id="olc"><summary>Vücut ölçüleri (cm) <span id="olcs"></span></summary><div class="ogrid" id="ogrid"></div><p class="hint">Bir ölçü, siz yenisini girene kadar sonraki günlerde de geçerli sayılır (soluk yazılır). Yeni ölçü girdiğiniz gün kaydedilir; önceki ölçüler kendi günlerinde kalır.</p></details>
- </section>
- </div>
- <div class="col cola">
- <section class="card" id="listc" style="--o:3">
-  <h2 id="listh">Bugün yenenler</h2>
-  <div id="list"></div>
-  <button type="button" class="pri wide" id="openadd" style="margin-top:12px"><svg class="i" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Kalori ekle</button>
  </section>
   <section class="card" style="--o:2"><h2>Günün hesabı</h2><div class="led" id="led"></div><p class="hint" id="kgleft"></p></section>
  </div>
@@ -385,7 +386,7 @@ textarea{padding:12px 14px;min-height:96px}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 36, 30 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 37, 30 Aralık</p>
  </section>
  <section class="card full">
   <h2 id="bilgih">Yemek listesi</h2><p class="fine">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler yaklaşık tahmindir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
@@ -427,9 +428,9 @@ textarea{padding:12px 14px;min-height:96px}
 <div class="pg" id="p-dongu" hidden>
  <div class="col">
   <section class="hero" id="chero"></section>
-  <section class="card"><div class="datenav" style="margin:0 0 12px"><button class="rnd" id="cprev" aria-label="Önceki hafta"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><div><b id="cml"></b><button class="link" id="ctoday" hidden>Bugüne dön</button></div><button class="rnd" id="cnext" aria-label="Sonraki hafta"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button></div>
+  <section class="card"><div class="datenav" style="margin:0 0 12px"><button class="rnd" id="cprev" aria-label="Önceki ay"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><div><b id="cml"></b><button class="link" id="ctoday" hidden>Bugüne dön</button></div><button class="rnd" id="cnext" aria-label="Sonraki ay"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button></div>
    <div class="cw" id="cw"></div>
-   <div class="leg"><span><i class="regl"></i>Regl</span><span><i class="pregl"></i>Tahmini regl</span><span><i class="fert"></i>Doğurgan</span><span><i class="ov"></i>Yumurtlama</span></div></section>
+   <div class="cev" id="cev"></div></section>
   <section class="card sand" id="cact"></section>
  </div>
  <div class="col">
@@ -1485,10 +1486,14 @@ function renderDongu(){renderCset();if(page!=="dongu")return;const C=cyc(),T=tod
  if(!x)$("#chero").innerHTML=SPRIG+`<p>${gunAy(T)}</p><h2>${C.L.length?"Kaydı güncelle":"Döngünü takip etmeye başla"}</h2><p style="max-width:76%">${C.L.length?`Son kayıt ${gunAy(C.L[0].s,1)}. Yeni regl başlangıcını işaretleyince tahminler devam eder.`:mode?"Son reglinin başladığı günü işaretle. Tahminler bu tarihten hesaplanır.":"Kayıtlar yükleniyor…"}</p>`;
  else{const len=Math.max(C.len,x.l+16),sg=[[x.l,"#D98566","Regl"],[len-15-x.l,"#9DBFA3","Foliküler"],[3,"#E9C9A8","Yumurtlama"],[12,"#5F8571","Luteal"]];
   $("#chero").innerHTML=SPRIG+`<p>Döngünün ${x.cd}. günü${x.late?"":", "+evre(x)}</p><h2>${x.late?(x.r===0?"Regl bekleniyor":"Regl gecikti"):PHT[x.ph][0]}</h2><p style="max-width:76%">${nextTxt(x)}</p>${x.late&&x.r<=-7?`<p style="margin-top:8px;max-width:76%">Stres, kilo değişimi ve düşük kalori gecikmeye yol açabilir. Gebelik ihtimali varsa test yap; gecikme sürerse bir hekime danış.</p>`:x.late?"":`<p style="margin-top:4px;max-width:76%">${PHT[x.ph][1]}</p>`}<div class="strip phs" aria-hidden="true">${sg.map(q=>`<div style="flex:${q[0]};background:${q[1]}"></div>`).join("")}<b style="left:calc(${Math.min(99,(x.cd-.5)/len*100)}% - 2px)"></b></div><div class="phl">${sg.map(q=>`<span><i style="background:${q[1]}"></i>${q[2]}</span>`).join("")}</div>`}
- /* hafta */
- const m=monday(cweek),e=addD(m,6),ay=d=>pd(d).toLocaleDateString("tr-TR",{month:"long"});
- $("#cml").textContent=(m.slice(0,7)===e.slice(0,7)?ay(m):ay(m)+" – "+ay(e))+" "+e.slice(0,4);$("#ctoday").hidden=monday(T)===m&&csel===T;
- $("#cw").innerHTML=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map((n,i)=>{const d=addD(m,i),q=cday(d,C),t=q?q.t:"";return`<button type="button" class="${d===T?"td":""}" data-c="${d}" aria-pressed="${d===csel}" aria-label="${gunAy(d)}${t?", "+TNAME[t]:""}">${n}<b>${pd(d).getDate()}</b><i class="${t}"></i></button>`}).join("");
+ /* ay takvimi */
+ const ay=cweek.slice(0,8)+"01",son=new Date(+ay.slice(0,4),+ay.slice(5,7),0).getDate(),bas=(pd(ay).getDay()+6)%7,tip=d=>(cday(d,C)||{}).t||"",grp=t=>t==="ov"?"fert":t;
+ $("#cml").textContent=pd(ay).toLocaleDateString("tr-TR",{month:"long",year:"numeric"});$("#ctoday").hidden=ay.slice(0,7)===T.slice(0,7)&&csel===T;
+ $("#cw").innerHTML=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map(n=>`<span>${n}</span>`).join("")+"<i></i>".repeat(bas)+[...Array(son)].map((_,i)=>{const d=addD(ay,i),t=tip(d),c=(bas+i)%7,g=grp(t);
+  return`<button type="button" class="${t}${g&&(c===0||!i||grp(tip(addD(d,-1)))!==g)?" bs":""}${g&&(c===6||i===son-1||grp(tip(addD(d,1)))!==g)?" sn":""}${d===T?" td":""}" data-c="${d}" aria-pressed="${d===csel}" aria-label="${gunAy(d)}${d===T?", bugün":""}${t?", "+TNAME[t]:""}"><b>${i+1}</b>${t==="regl"||t==="pregl"?ico("drop",12):t==="ov"?"<u></u>":""}</button>`}).join("");
+ {const E=[];for(let i=0;i<son;i++){const d=addD(ay,i),t=tip(d);if(t==="ov")E.push(["ov","Yumurtlama",gunAy(d),addD(d,1)]);const g=grp(t);if(!g||(i&&grp(tip(addD(d,-1)))===g))continue;let a=d,b=d;for(let k=0;k<20&&grp(tip(addD(a,-1)))===g;k++)a=addD(a,-1);for(let k=0;k<20&&grp(tip(addD(b,1)))===g;k++)b=addD(b,1);
+   E.push([g,{regl:"Regl",pregl:"Tahmini regl",fert:"Doğurgan dönem"}[g],a===b?gunAy(a):gunRng(a,b),a])}
+  E.sort((a,b)=>a[3]<b[3]?-1:1);$("#cev").innerHTML=E.length?E.map(e=>`<div><i class="${e[0]}">${e[0]==="ov"?"<u></u>":""}</i><span>${e[1]}</span><b>${e[2]}</b></div>`).join(""):`<p class="hint" style="margin:0">${C.L.length?"Bu ay için işaretli dönem yok.":"Regl başlangıcı işaretlenince dönemler takvimde görünür."}</p>`}
  /* işaretleme */
  const cur=C.L[0],Y=addD(T,-1),el=cur?dif(T,cur.s):99,fresh=cur&&cur.t&&Date.now()-cur.t<1728e5&&!locked(cur.s);let h="";
  if(cur&&el<10){h=`<h2>${x&&x.t==="regl"?`Reglin ${x.cd}. günü`:cur.l?`Regl ${cur.l} gün sürdü`:"Regl kaydı açık"}</h2>`;
@@ -1509,7 +1514,7 @@ function addPer(s,l){const g=dng();if(!mode){toast("Veriler yükleniyor, birkaç
  const old=g.list;putDng({list:[...old,{s,l:l||null,t:Date.now()}]});toast(`Regl kaydedildi: ${gunAy(s)}`,()=>putDng({list:old}));return true}
 $(".nav").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)setPage(b.dataset.p)});
 $("#setb").onclick=()=>setPage(page==="ayar"?"ana":"ayar");
-$("#cprev").onclick=()=>{cweek=addD(cweek,-7);renderDongu()};$("#cnext").onclick=()=>{cweek=addD(cweek,7);renderDongu()};$("#ctoday").onclick=()=>{csel=cweek=today();renderDongu()};
+const ayGit=n=>{const d=pd(cweek);cweek=ds(new Date(d.getFullYear(),d.getMonth()+n,1));renderDongu()};$("#cprev").onclick=()=>ayGit(-1);$("#cnext").onclick=()=>ayGit(1);$("#ctoday").onclick=()=>{csel=cweek=today();renderDongu()};
 $("#cw").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){csel=b.dataset.c;renderDongu();$(`#cw [data-c="${csel}"]`)?.focus({preventScroll:true})}});
 $("#p-dongu").addEventListener("click",e=>{const b=e.target.closest("[data-cs],[data-ce],[data-cx]");if(!b)return;const d=b.dataset,g=dng(),old=g.list;
  if(d.cs)addPer(d.cs);
@@ -1607,7 +1612,7 @@ setPage("ana");
 (function(){const K="md-telefon",R=document.documentElement,b=document.getElementById("pvbtn");let dev=null;
  function fit(){if(!dev)return;const s=Math.min(1,(innerHeight-70)/982,(innerWidth-24)/466);dev.style.setProperty("--ps",s.toFixed(3))}
  function on(){if(dev)return;dev=document.createElement("div");dev.className="pdev";const sc=document.createElement("div");sc.className="pscr";
-  for(const n of[...document.body.childNodes])if(n.nodeName!=="SCRIPT")sc.appendChild(n);dev.appendChild(sc);
+  for(const n of[...document.body.childNodes])if(n.nodeName!=="SCRIPT")sc.appendChild(n);dev.appendChild(sc);const sb=document.createElement("div");sb.className="psb";sb.setAttribute("aria-hidden","true");sb.innerHTML=`<span>${new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}</span><svg viewBox="0 0 70 14" fill="currentColor"><rect x="0" y="9" width="3.400" height="5" rx="1"/><rect x="5" y="6.500" width="3.400" height="7.500" rx="1"/><rect x="10" y="3.500" width="3.400" height="10.500" rx="1"/><rect x="15" y="0" width="3.400" height="14" rx="1"/><path d="M32 3.200a10 10 0 0 1 7 2.900l1.500-1.600a12.200 12.200 0 0 0-17 0L25 6.100a10 10 0 0 1 7-2.900zM32 7.700a5.600 5.600 0 0 1 3.900 1.600l1.500-1.600a7.800 7.800 0 0 0-10.800 0l1.500 1.600A5.600 5.600 0 0 1 32 7.700zM32 14l2.300-2.500a3.300 3.300 0 0 0-4.600 0z"/><rect x="46.600" y=".6" width="20" height="12.800" rx="4" fill="none" stroke="currentColor" stroke-width="1.200" opacity=".5"/><rect x="48.400" y="2.400" width="16.400" height="9.200" rx="2.400"/><rect x="67.800" y="4.800" width="1.800" height="4.400" rx=".9" opacity=".6"/></svg>`;dev.appendChild(sb);
   const cap=document.createElement("p");cap.className="pcap";cap.textContent="iPhone 18 Pro Max görünümü · 440 × 956";
   document.body.prepend(cap);document.body.prepend(dev);R.classList.add("phone");fit();
   b.setAttribute("aria-pressed","true");b.title="Normal görünüme dön";dispatchEvent(new Event("resize"))}
