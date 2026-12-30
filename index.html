@@ -312,6 +312,7 @@ html.phone #toast{bottom:122px}html.phone .sheet>section{border-radius:32px 32px
 :root{--fade:linear-gradient(180deg,light-dark(var(--k76),var(--k77)) 0,light-dark(var(--k78),var(--k79)) 48%,light-dark(var(--k80),var(--k81)) 78%,transparent)}
 html.phone body::before{display:none}.psb{position:absolute;z-index:1500;top:13px;left:13px;right:13px;height:78px;border-radius:56px 56px 0 0;background:var(--fade);pointer-events:none;color:#fff;display:flex;justify-content:space-between;padding:17px 34px 0 54px;font-size:17px;font-weight:700;line-height:24px}.psb svg{height:14px;width:auto;margin-top:5px}
 /* fikir havuzundan eklenenler */
+.syk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;max-width:460px}.syk div{padding:12px 14px;border-radius:20px;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.08));box-shadow:var(--gbtn)}.syk span{display:block;font-size:14px;color:var(--mute)}.syk b{font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.2}.syk small{font-family:var(--body,inherit);font-size:15px}
 #yolv svg{display:block;max-width:100%}.yb,.yg{fill:none;stroke-width:11;stroke-linejoin:round;stroke-linecap:round;stroke:var(--trk)}.yg{stroke:var(--per)}
 #yolv circle{fill:light-dark(var(--k82),var(--k83));stroke:var(--line2);stroke-width:2}#yolv .ok circle{fill:var(--pri);stroke:var(--pri)}#yolv .hd circle{stroke:var(--per);stroke-width:3}#yolv text{text-anchor:middle;font-size:14px;font-weight:800;fill:var(--ink)}#yolv .ok text{fill:var(--onp)}#yolv text.t{font-size:13px;font-weight:600;fill:var(--mute)}#yolv .ys{fill:#fff;stroke:var(--per);stroke-width:4}
 .kvb{margin:0;font-size:18px}.kvb b{font-family:var(--disp);font-weight:400;font-size:25px}.kvi{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px;color:var(--per)}.kvi svg{width:30px;height:30px;fill:light-dark(rgba(233,201,168,.7),rgba(150,96,62,.4));stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
@@ -413,7 +414,7 @@ textarea{padding:12px 14px;min-height:96px}
   </div>
   <div id="bklink" class="bklink" hidden></div>
   <details class="olc" style="margin-top:10px"><summary>Yedek metnini yapıştırarak yükle</summary><textarea id="bktx" placeholder="Yedek metnini buraya yapıştırın"></textarea><button type="button" id="bkpaste" class="pri" style="margin-top:8px">Yükle</button></details>
-  <p class="fine" style="margin-top:6px">Uygulama sürümü 38, 30 Aralık</p>
+  <p class="fine" style="margin-top:6px">Uygulama sürümü 39, 30 Aralık</p>
  </section>
  <section class="card full">
   <h2 id="bilgih">Yemek listesi</h2><p class="fine">Listede yaklaşık 600 yiyecek ve içecek var. Kalori değerleri; Türkiye'deki yaygın besin tabloları ve USDA verilerindeki ortalamalara dayanan yaklaşık değerlerdir. Yağ, şeker ve porsiyon büyüklüğü tarife göre değişir. "Tahmin" etiketli kalemler yaklaşık tahmindir; bir kalemin kalorisine dokunup elle düzeltebilirsiniz.</p>
@@ -1606,6 +1607,8 @@ function tahmin(T,cap=HIZ){const p=setv().prof||{},tw=+p.tw||0;if(!tw)return{e:"
  const r=Math.min(.5,Math.max(.05,(egim>0?1.3*se/egim:.15)+.45/Math.sqrt(n+m)));
  const pay=Math.max(3,Math.round(g*r)),f=k=>addD(son.d,Math.max(1,g+k));
  return{e:"",son:son.d,w:now,tw,g,d:f(0),a:f(-pay),z:f(pay),hiz,sinir:cap<Infinity&&(kal?kal(now):egim)>=cap,n,m,o7}}
+/* kalan süre: takvim ayı + artan gün (ayın son gününe taşmadan) */
+function ayGun(a,b){const s=pd(a),ek=n=>{const x=new Date(s.getFullYear(),s.getMonth()+n,1),z=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(s.getDate(),z));return ds(x)};let n=0;while(ek(n+1)<=b)n++;return[n,dif(b,ek(n))]}
 function renderSayac(){const T=today(),R=tahmin(T),el=$("#sayac"),tr=d=>pd(d).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}),kis=d=>pd(d).toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
  const msg={hedef:["Hedef kilonu yaz","Kalan günü hesaplamak için Ayarlar'da hedef kilonu gir."],kilo:["Kilonu gir","Hesap ilk tartıyla başlar. Kilonu Ana sayfadaki Günlük ölçümler'e yaz."],
   az:["Biraz daha kayıt gerekli",`Tarih için bir haftaya yayılan en az 4 tartı ya da en az 3 gün kalori kaydı gerekli. Şu an ${R.n} tartı ve ${R.m} gün kalori var.`],
@@ -1615,8 +1618,8 @@ function renderSayac(){const T=today(),R=tahmin(T),el=$("#sayac"),tr=d=>pd(d).to
  const uy=R.o7!=null&&R.o7<ALT&&R.e!=="tamam"?`<div class="syu"><b>Çok az yiyorsun</b><p>Son 7 kayıtlı günün ortalaması ${fmt(R.o7)} kcal. Günde 800 kcal'nin altı yalnızca hekim gözetiminde uygulanır. Daha az yemek hedefe sağlıklı biçimde daha çabuk ulaştırmaz. Lütfen bir hekim ya da diyetisyenle görüş.</p></div>`:"";
  if(msg){el.innerHTML=`<h2>${msg[0]}</h2><p class="syp">${msg[1]}</p>${uy}`;return}
  const S=startW(),yol=S&&S.w>R.tw?Math.min(100,Math.max(0,(S.w-R.w)/(S.w-R.tw)*100)):0,k=Math.max(0,dif(R.d,T)),es=dif(T,R.son),P=tahmin(addD(T,-7)),fark=!P.e?dif(R.d,P.d):null,c=2*Math.PI*52;
- el.innerHTML=`<h2>Hedefe kalan gün</h2><div class="sy"><svg viewBox="0 0 120 120" role="img" aria-label="Yolun yüzde ${fmt(yol)} kadarı tamamlandı"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="p" stroke-dasharray="${c*yol/100} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="66" class="b">${fmt(k)}</text><text x="60" y="84">gün</text></svg>
- <div><span>Tahmini varış</span><b>${tr(R.d)}</b><span>En erken ${kis(R.a)}, en geç ${kis(R.z)}</span><span>${fmt1(Math.round(R.w*10)/10)} kg'dan ${fmt1(R.tw)} kg'a, yolun %${fmt(yol)} kadarı tamam</span></div></div>${uy}
+ el.innerHTML=`<h2>Hedefe kalan süre</h2><div class="sy"><svg viewBox="0 0 120 120" role="img" aria-label="Yolun yüzde ${fmt(yol)} kadarı tamamlandı"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="p" stroke-dasharray="${c*yol/100} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="66" class="b">${fmt(k)}</text><text x="60" y="84">gün</text></svg>
+ <div><span>Tahmini varış</span><b>${tr(R.d)}</b><span>En erken ${kis(R.a)}, en geç ${kis(R.z)}</span><span>${fmt1(Math.round(R.w*10)/10)} kg'dan ${fmt1(R.tw)} kg'a, yolun %${fmt(yol)} kadarı tamam</span></div></div>${k?`<div class="syk">${[["Hafta olarak",Math.floor(k/7),"hafta",k%7],["Ay olarak",...(([m,g])=>[m,"ay",g])(ayGun(T,R.d))]].map(([b,n,u,g])=>`<div><span>${b}</span><b>${[n?`${n} <small>${u}</small>`:"",g?`${g} <small>gün</small>`:""].filter(Boolean).join(" ")}</b></div>`).join("")}</div>`:""}${uy}
  <p class="syp">${es>3?`<b>Son tartı ${es} gün önce.</b> Bugünkü kilonu girince tarih yenilenir. `:""}Hesapta ${R.n} tartı ve ${R.m} günlük kalori kaydı var; şu anki hız haftada ${fmt1(Math.round(R.hiz*70)/10)} kg.${R.sinir?" Hız, sağlıklı üst sınır olan haftada 1 kg ile sınırlandı.":""}${fark!=null?` Bir hafta önceki kayıtlarla tarih ${fark?tr(P.d)+" çıkıyordu":"aynıydı"}.`:""} Her yeni kayıtla kendini düzeltir.</p>`}
 
 /* === fikir havuzundan eklenenler === */
