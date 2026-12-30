@@ -1,4 +1,4 @@
-const V="43",C="md-v"+V;
+const V="44",C="md-v"+V;
 const FONT=["fonts/manrope-lat.woff2","fonts/manrope-ext.woff2","fonts/dmserif-lat.woff2","fonts/dmserif-ext.woff2","fonts/dmserif-i-lat.woff2","fonts/dmserif-i-ext.woff2"];
 const CORE=["index.html","manifest.json","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png",...FONT];
 const al=u=>fetch(new Request(u+"?s="+V,{cache:"reload"})).then(r=>{if(!r.ok)throw new Error(u);return r});
